@@ -1088,6 +1088,19 @@
     .speed-flash.ok  { color: var(--ok); }
     .speed-flash.bad { color: var(--danger); }
 
+    /* Pausa para discussão (ecrã intermédio) */
+    .pausa-disc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:10px auto 0;max-width:640px;box-shadow:0 6px 20px rgba(99,102,241,.12);text-align:left}
+    .pausa-disc .pd-tipo{font-size:22px;font-weight:800;margin-bottom:4px}
+    .pausa-disc .pd-tipo.pressao{color:#dc2626}
+    .pausa-disc .pd-tipo.engano{color:#d97706}
+    .pausa-disc .pd-tipo.respeito{color:#059669}
+    .pausa-disc .pd-res{font-size:14px;margin-bottom:12px;color:var(--text);opacity:.8}
+    .pausa-disc .pd-fam{display:inline-block;background:var(--chip);border-radius:99px;padding:6px 14px;font-weight:700;font-size:16px;margin-bottom:12px;color:var(--primary-dark)}
+    .pausa-disc .pd-expl{font-size:17px;line-height:1.55;color:var(--text);margin-bottom:12px}
+    .pausa-disc .pd-assert{background:#ecfdf5;border-left:4px solid #10b981;border-radius:10px;padding:10px 14px;font-size:16px;margin-bottom:14px;color:var(--text)}
+    .pausa-disc .pd-next{display:block;margin:4px auto 0}
+    .pausa-disc[hidden], .pausa-disc [hidden]{display:none !important}
+
     /* Botões de classificação */
     .speed-btns {
       display: grid;
@@ -1774,6 +1787,14 @@
           <button class="speed-btn respeito" id="btnRespeito" data-tipo="respeito">✅<span>Respeitadora</span></button>
           <button class="speed-btn engano"   id="btnEngano"   data-tipo="engano">⚠️<span>Duvidosa</span></button>
           <button class="speed-btn pressao"  id="btnPressao"  data-tipo="pressao">🚩<span>Pressão</span></button>
+        </div>
+        <div class="pausa-disc" id="pausaDisc" hidden>
+          <div class="pd-tipo" id="pdTipo"></div>
+          <div class="pd-res" id="pdRes"></div>
+          <div class="pd-fam" id="pdFam" hidden></div>
+          <div class="pd-expl" id="pdExpl" hidden></div>
+          <div class="pd-assert" id="pdAssert" hidden></div>
+          <button class="btn-speed-start pd-next" id="btnPdNext">Seguinte ▶</button>
         </div>
         <div style="text-align:center;margin-top:12px">
           <button class="btn-secondary" id="btnSpeedFinish" style="font-size:13px;padding:8px 20px">⏹️ Terminar atividade</button>
@@ -2794,6 +2815,7 @@
     'Tens todo o direito de dizer que não.',
     'Podes sair quando quiseres.',
     'O que achas? Decide tu.',
+    'Gostava de perceber, mas só me explicas se quiseres.',
   ];
   const ENGANADORAS=[
     'Estou só a tentar ajudar…',
@@ -2892,6 +2914,53 @@
     setTimeout(()=>{ el.className = 'speed-feedback-pop'; }, 750);
   }
 
+  // Explicações das frases duvidosas (aprovadas uma a uma, nov. 2026)
+  const EXPL_DUVIDOSAS = {
+    'Estou só a tentar ajudar…': 'Pode ser ajuda a sério. Depende do tom e do que acontece a seguir: se a pessoa ouve o teu não e para, é ajuda. Se continua a insistir, a ajuda virou pressão.',
+    'É para teu bem.': 'Às vezes é mesmo verdade: quem gosta de ti e cuida de ti às vezes diz que não, ou pede-te coisas chatas, para te proteger ou ajudar a crescer, mesmo que na altura não percebas. Podes ficar chateado, e isso é normal. O sinal de alerta é diferente: é quando «é para teu bem» vem com algo que te dá medo, uma má sensação por dentro, ou que tens de guardar em segredo. Confia nessa sensação e conta a um adulto de confiança.',
+    'Eu só quero ser simpático.': 'Pode ser só simpatia, e isso é bom. Mas fica atento ao que vem a seguir: quem é simpático a sério não pede nada em troca. Se depois da simpatia vem um pedido, ou se a pessoa fica zangada quando dizes que não, a simpatia era uma forma de te convencer.',
+    'Não percebo porque não queres.': 'Às vezes quem pergunta porquê quer mesmo compreender-te, e isso é uma forma de se importar contigo. Podes explicar, se quiseres. Mas fica atento: se cada razão que dás é rebatida, ou se continuam a pedir explicações até cederes, já não é interesse em compreender, é pressão. O teu não vale mesmo sem explicação.',
+    'Não te estou a forçar a nada, mas…': 'Quando alguém diz «não te estou a forçar» e logo a seguir vem um «mas», presta atenção ao que vem depois do «mas». Se for só uma opinião e aceitam o teu não, está tudo bem. Se o «mas» serve para continuar a insistir, já é pressão, mesmo que a pessoa diga que não está a forçar.',
+    'Claro que podes dizer que não… mas seria pena.': 'A pessoa diz que podes recusar, e isso está certo. Mas o «seria pena» pode ser só uma opinião sincera, ou pode ser uma forma de te fazer sentir mal por dizeres que não. Repara no tom e no que acontece a seguir: se aceitam o teu não, foi só uma opinião. Se ficas a sentir que desiludiste alguém, já é pressão.',
+    'Eu respeito a tua decisão, mas os outros não vão perceber.': 'A pessoa diz que respeita a tua decisão, mas logo a seguir põe os outros a pesar. Pode ser só um aviso sincero. Mas também pode ser uma forma de te fazer ter medo do que o grupo vai pensar. A decisão é tua, e quem te respeita mesmo não usa os outros para te fazer mudar de ideias.',
+    'Fazes o que quiseres, mas eu fico desiludido.': 'É normal as pessoas ficarem tristes ou desiludidas, e podem dizê-lo. Mas repara: se a desilusão é usada para te fazer mudar de ideias, para te sentires culpado por dizeres que não, já é pressão. Não és responsável pelos sentimentos dos outros quando dizes que não a algo que não queres.',
+  };
+
+  // Ecrã intermédio: depois de classificar, mostra a resposta certa, a família,
+  // a explicação e (nas frases de pressão) uma resposta assertiva. Avança com «Seguinte».
+  function mostrarPausa(item, escolhido, acertou){
+    const rot = {respeito:'✅ Respeitadora', engano:'⚠️ Duvidosa', pressao:'🚩 Pressão'};
+    const el = id => document.getElementById(id);
+    el('pdTipo').textContent = rot[item.tipo];
+    el('pdTipo').className = 'pd-tipo ' + item.tipo;
+    el('pdRes').textContent = acertou ? 'A turma acertou.' : 'A turma escolheu ' + rot[escolhido] + '.';
+    const fam = item.tipo === 'pressao' ? (CAT_ICONS[categorizar(item.txt)] || '') : '';
+    el('pdFam').textContent = fam; el('pdFam').hidden = !fam;
+    const expl = item.tipo === 'pressao' ? (PHRASE_DESC[item.txt] || '')
+               : item.tipo === 'engano' ? (EXPL_DUVIDOSAS[item.txt] || '') : '';
+    el('pdExpl').textContent = expl; el('pdExpl').hidden = !expl;
+    const resp = item.tipo === 'pressao' ? ((MAP[item.txt] || [])[0] || '') : '';
+    el('pdAssert').innerHTML = '';
+    if (resp) {
+      const b = document.createElement('b'); b.textContent = 'Uma resposta possível: ';
+      el('pdAssert').append('💬 ', b, '«' + resp + '»');
+    }
+    el('pdAssert').hidden = !resp;
+    document.querySelector('#speedGame .speed-btns').style.display = 'none';
+    el('pausaDisc').hidden = false;
+  }
+  function fecharPausa(){
+    const p = document.getElementById('pausaDisc');
+    if (p) p.hidden = true;
+    const b = document.querySelector('#speedGame .speed-btns');
+    if (b) b.style.display = '';
+  }
+  document.getElementById('btnPdNext')?.addEventListener('click', () => {
+    fecharPausa();
+    sIdx++;
+    showPhrase();
+  });
+
   function classify(tipo){
     const item = sDeck[sIdx];
     const acertou = tipo === item.tipo;
@@ -2941,8 +3010,7 @@
       else          { comboEl.style.display='none'; }
     }
     if(sCombo>=3) spawnConfetti();
-    sIdx++;
-    showPhrase();
+    mostrarPausa(item, tipo, acertou);
   }
 
   function startSpeedGame(onlyErrors=false){
@@ -2951,6 +3019,7 @@
       ? shuffle(sErrors.map(e=>({txt:e.txt, tipo:e.tipo})))
       : buildSpeedDeck();
     sIdx=0; sCorrect=0; sWrong=0; sCombo=0; sErrors=[]; sSessionLog=[]; sAvisoBloco=false;
+    fecharPausa();
     if(scoreNum)  scoreNum.textContent = '0';
     if(correctEl) correctEl.textContent= '0';
     if(wrongEl)   wrongEl.textContent  = '0';
@@ -2971,6 +3040,7 @@
   }
 
   function showSpeedEnd(){
+    fecharPausa();
     ssGame.hidden=true; ssEnd.hidden=false;
     const total = sCorrect+sWrong;
     const pct   = total ? Math.round((sCorrect/total)*100) : 0;
