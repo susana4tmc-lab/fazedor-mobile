@@ -2425,12 +2425,14 @@
         if(!acertou) b.classList.add('wrong');
         if(acertou){
           playCorrect();
-          qCorrect++;
+          qCorrect++; qStreak++;
+          if(qStreak>=3) spawnConfetti();   // confetes a partir de 3 certas seguidas (sem contador)
           feedbackEl.className='quiz-feedback ok';
           feedbackEl.innerHTML = '✅ <strong>Correto!</strong> Boa resposta!';
           if(item.tipo === 'respeito') feedbackEl.innerHTML += '<br>Este pedido respeita a tua vontade.';
         } else {
           playWrong();
+          qStreak=0;
           feedbackEl.className='quiz-feedback bad';
           feedbackEl.innerHTML = item.tipo === 'respeito'
             ? `❌ <strong>Aqui não havia pressão.</strong> Este pedido respeita a tua vontade: podes aceitar ou recusar à vontade.`
@@ -3068,6 +3070,7 @@
     if(correctEl) correctEl.textContent = sCorrect;
     if(wrongEl)   wrongEl.textContent   = sWrong;
     if(comboEl) comboEl.style.display='none';
+    if(sCombo>=3) spawnConfetti();   // confetes a partir de 3 certas seguidas (sem contador)
     mostrarPausa(item, tipo, acertou);
   }
 
