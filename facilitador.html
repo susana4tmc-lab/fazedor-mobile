@@ -1585,7 +1585,7 @@
         <span class="home-game-icon">🧩</span>
         <div>
           <div class="home-game-label">Aprende Frases Assertivas</div>
-          <div class="home-game-desc">Quiz com emoções, respostas e XP</div>
+          <div class="home-game-desc">Quiz com emoções e respostas</div>
         </div>
       </button>
       <button class="home-game-btn" id="btnGoVelocidade">
@@ -1674,8 +1674,6 @@
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
         </div>
         <div class="hud-stats">
-          <div class="hud-xp">⭐ <span id="xpDisplay">0</span> XP</div>
-          <div class="hud-streak" id="streakDisplay" style="display:none">🔥 <span id="streakCount">0</span></div>
           <button class="btn-secondary" id="btnQuizFinish" style="font-size:12px;padding:6px 14px">⏹️ Terminar</button>
         </div>
       </div>
@@ -1711,7 +1709,6 @@
           <div class="quiz-end-stars" id="endStars"></div>
           <div class="quiz-end-title" id="endTitle"></div>
           <div class="quiz-end-score">Fizeste <strong id="endCorrect"></strong> de <strong id="endTotal"></strong> perguntas certas</div>
-          <div class="quiz-end-xp">⭐ <span id="endXP"></span> XP ganhos</div>
           <div class="end-cats-summary" id="endCatsSummary"></div>
           <div class="quiz-end-emos" id="endEmos"></div>
           <div class="end-errors" id="endErrors" hidden></div>
@@ -2428,19 +2425,12 @@
         if(!acertou) b.classList.add('wrong');
         if(acertou){
           playCorrect();
-          qStreak++; qCorrect++;
-          const bonus = qStreak>=3 ? 20 : 0;
-          const gained = 10 + bonus;
-          qXP += gained;
+          qCorrect++;
           feedbackEl.className='quiz-feedback ok';
-          feedbackEl.innerHTML = qStreak>=3
-            ? `✅ <strong>Correto! +${gained} XP</strong> 🔥 Streak de ${qStreak}! Bónus +${bonus} XP`
-            : `✅ <strong>Correto! +${gained} XP</strong> — Boa resposta!`;
+          feedbackEl.innerHTML = '✅ <strong>Correto!</strong> Boa resposta!';
           if(item.tipo === 'respeito') feedbackEl.innerHTML += '<br>Este pedido respeita a tua vontade.';
-          if(qStreak>=3){ playStreak(); spawnConfetti(); }
         } else {
           playWrong();
-          qStreak=0;
           feedbackEl.className='quiz-feedback bad';
           feedbackEl.innerHTML = item.tipo === 'respeito'
             ? `❌ <strong>Aqui não havia pressão.</strong> Este pedido respeita a tua vontade: podes aceitar ou recusar à vontade.`
@@ -2545,7 +2535,6 @@
     document.getElementById('endTitle').textContent=title;
     document.getElementById('endCorrect').textContent=qCorrect;
     document.getElementById('endTotal').textContent=qHistory.length;
-    document.getElementById('endXP').textContent=qXP+' XP';
 
     // Resumo de categorias encontradas
     const catsSeen = [...new Set(qHistory.map(h=>h.cat).filter(Boolean))];
@@ -2618,7 +2607,7 @@
       ['agrupamento','escola','turma','facilitador'].forEach(k => {
         if(_si[k]) _si[k] = _si[k].toUpperCase().trim();
       });
-      prepararEnvio('quiz', {agrupamento:_si.agrupamento,escola:_si.escola,turma:_si.turma,data_sessao:_si.data,facilitador:_si.professor,n_alunos:_si.n_alunos,certas:qCorrect,total:qHistory.length,xp:qXP,tipos_pressao:_tipos,emocoes:_emoCounts,
+      prepararEnvio('quiz', {agrupamento:_si.agrupamento,escola:_si.escola,turma:_si.turma,data_sessao:_si.data,facilitador:_si.professor,n_alunos:_si.n_alunos,certas:qCorrect,total:qHistory.length,tipos_pressao:_tipos,emocoes:_emoCounts,
         respostas: qHistory.map(h=>({frase:h.txt, familia:h.cat, tipo:h.tipo||'pressao', sem_pressao:!!h.semPressao, correto:!!h.acertou, emocoes:h.emos, bloco:h.bloco}))});
     } catch(e){}
   }
