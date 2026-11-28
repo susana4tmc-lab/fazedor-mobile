@@ -2253,17 +2253,12 @@
       qBlocoTam = 0;
       return shuffle(pool.filter(x => x.cat===selectedCat)).map(f => ({...f, bloco:'treino'}));
     }
-    // Avaliação: uma frase por família da Taxonomia ON-RE@L, de preferência
-    // diferente das que esta turma viu no reconhecimento (mesma turma e data).
+    // Avaliação: uma frase por família da Taxonomia ON-RE@L, sorteada entre as
+    // frases reservadas para a avaliação (que o reconhecimento nunca mostra).
     const famDe = f => FAMILIA_REF[f.cat] || f.cat;
-    const vistas = frasesVistas();
     const byFam = {};
-    pool.forEach(f => { (byFam[famDe(f)] = byFam[famDe(f)] || []).push(f); });
-    const umaDeCada = shuffle(Object.keys(byFam).map(k => {
-      const novas = byFam[k].filter(f => !vistas.has(f.txt));
-      const lista = novas.length ? novas : byFam[k];
-      return lista[Math.floor(Math.random()*lista.length)];
-    }));
+    pool.filter(f => GRUPO_AVALIACAO.has(f.txt)).forEach(f => { (byFam[famDe(f)] = byFam[famDe(f)] || []).push(f); });
+    const umaDeCada = shuffle(Object.keys(byFam).map(k => byFam[k][Math.floor(Math.random()*byFam[k].length)]));
     const resto = shuffle(pool.filter(f => !umaDeCada.includes(f)));
     qBlocoTam = umaDeCada.length;
     return [...umaDeCada.map(f => ({...f, bloco:'monitorizacao'})), ...resto.map(f => ({...f, bloco:'treino'}))];
@@ -2864,8 +2859,36 @@
   const BLOCO_DUVIDOSAS = 5, BLOCO_RESPEITADORAS = 4;
   let sBlocoTam = 0;
 
+  // Frases de pressão reservadas para a avaliação (Módulo 1): nunca aparecem no
+  // reconhecimento (Módulo 2). Cada família tem frases nos dois grupos.
+  const GRUPO_AVALIACAO = new Set([
+    'Só mais uma vez.',
+    'Não é assim tão grave.',
+    'É só por diversão, ninguém vai saber.',
+    'Já fizemos mil vezes e nunca aconteceu nada',
+    'És mesmo difícil.',
+    'És muito sensível.',
+    'Só sabes reclamar.',
+    'Depois de tanto que eu fiz por ti…',
+    'Se fosses mesmo meu amigo, fazias isto por mim',
+    'Um amigo verdadeiro não me deixava sozinho nesta.',
+    'És um mau amigo se me deixares pendurado.',
+    'Ninguém diz que não.',
+    'Vais ser o único diferente.',
+    'Até os mais novos aceitam… e tu não?',
+    'Se não fizeres, estragas a brincadeira.',
+    'Se todos fizermos, tu também tens de fazer.',
+    'Fazes parte do grupo ou não?',
+    'Estás a inventar.',
+    'É uma tradição, toda a gente faz sempre assim.',
+    'Bebe isto e ficas com uma energia incrível, vais ser o melhor do jogo!',
+    'Aposto um euro em como vais gostar!',
+    'Cara ou coroa — se sair cara, fazes.',
+    '"Não" não é resposta. Dá-me uma razão séria para não quereres.',
+    'A bola é minha. Ou fazes o que eu digo, ou vais embora.',
+  ]);
   function buildSpeedDeck(){
-    const press = shuffle(Object.keys(MAP)).map(t=>({txt:t, tipo:'pressao'}));
+    const press = shuffle(Object.keys(MAP).filter(t => !GRUPO_AVALIACAO.has(t))).map(t=>({txt:t, tipo:'pressao'}));
     const respe = shuffle(PEDIDOS_RESPEITADORES.slice()).map(t=>({txt:t, tipo:'respeito'}));
     const dubi  = shuffle(ENGANADORAS.slice()).map(t=>({txt:t, tipo:'engano'}));
     // uma frase de pressão por família de referência
@@ -2928,27 +2951,6 @@
     el.textContent = words[Math.floor(Math.random()*words.length)];
     el.className = 'speed-feedback-pop ' + (acertou ? 'show-ok' : 'show-err');
     setTimeout(()=>{ el.className = 'speed-feedback-pop'; }, 750);
-  }
-
-  // Frases vistas no reconhecimento, por turma e data (guardadas neste browser)
-  function chaveSessao(){
-    const t = getTurmaInfo();
-    return [t.agrupamento, t.escola, t.turma, t.data].map(x => String(x||'').toUpperCase().trim()).join('|');
-  }
-  function registarVista(txt){
-    try{
-      const o = JSON.parse(localStorage.getItem('onreal_vistas') || '{}');
-      const c = chaveSessao();
-      o[c] = o[c] || [];
-      if(!o[c].includes(txt)) o[c].push(txt);
-      localStorage.setItem('onreal_vistas', JSON.stringify(o));
-    }catch(e){}
-  }
-  function frasesVistas(){
-    try{
-      const o = JSON.parse(localStorage.getItem('onreal_vistas') || '{}');
-      return new Set(o[chaveSessao()] || []);
-    }catch(e){ return new Set(); }
   }
 
   // Explicações das frases duvidosas (aprovadas uma a uma, nov. 2026)
@@ -3047,7 +3049,6 @@
       else          { comboEl.style.display='none'; }
     }
     if(sCombo>=3) spawnConfetti();
-    if(item.tipo === 'pressao') registarVista(item.txt);
     mostrarPausa(item, tipo, acertou);
   }
 
@@ -3066,11 +3067,17 @@
     showPhrase();
   }
 
+  // Turma escrita sempre da mesma forma: sem espaços, pontos nem «º/ª», em maiúsculas
+  function normalizarTurma(v){
+    return String(v||'').replace(/[\s.ºª°]/g, '').toUpperCase();
+  }
+  document.getElementById('inputTurma')?.addEventListener('change', e => { e.target.value = normalizarTurma(e.target.value); });
+
   function getTurmaInfo(){
     return {
       agrupamento: (document.getElementById('inputAgrupamento')?.value||'').trim(),
       escola:      (document.getElementById('inputEscola')?.value||'').trim(),
-      turma:       (document.getElementById('inputTurma')?.value||'').trim(),
+      turma:       normalizarTurma(document.getElementById('inputTurma')?.value),
       data:        document.getElementById('inputData')?.value || new Date().toISOString().slice(0,10),
       professor:   (document.getElementById('inputProfessor')?.value||'').trim(),
       n_alunos:    parseInt(document.getElementById('inputNAlunos')?.value, 10) || null,
