@@ -2118,7 +2118,7 @@
   let selectedCat = '';
 
   // ==== Dados ====
-  const MAP = {"Anda lá…": ["Não insistas, prefiro não fazer. A minha resposta é não."], "Só mais uma vez.": ["Mesmo que seja só mais uma vez, eu não quero repetir."], "Não custa nada.": ["Para mim custa, e isso importa. Prefiro não fazer"], "É só um bocadinho.": ["Eu decido o que quero fazer, não tem a ver se é muito ou pouco."], "Não sejas chato.": ["Estou só a dizer o que preciso. Não é ser chato"], "Não confias em mim?": ["Confio em ti — e mesmo assim não quero fazer isso."], "Depois de tudo o que fiz…": ["Eu agradeço o que fizeste, mas as ajudas não devem ser usadas para pressionar alguém a fazer algo que não quer."], "Toda a gente faz isso.": ["Não faz mal fazer diferente. Eu posso fazer diferente dos outros."], "És o único que não quer.": ["Prefiro ser eu próprio do que fazer algo só para encaixar"], "Ninguém diz que não.": ["Eu digo não e isso conta. Eu sou alguém."], "Vais ser o único diferente.": ["Ser diferente não tem mal. A minha decisão é não."], "O teu amigo aceitou.": ["Eu não sou o meu amigo. Eu decido por mim."], "Estás a exagerar.": ["Para mim não é exagero. O que sinto merece ser respeitado."], "És mesmo parvo por não quereres.": ["Não me insultes só porque eu não quero fazer o que tu queres."], "Estás confuso.": ["Não estou confuso. Eu sei o que sinto e sei o que quero."], "Não é assim tão grave.": ["Para mim é grave. E isso é o que conta."], "Estás a inventar.": ["O que estou a dizer é verdade para mim."], "És mesmo difícil.": ["Só porque não concordo, não quer dizer que seja difícil."], "És muito sensível.": ["Posso até ser mais sensível. É natural, porque as pessoas têm sensibilidades diferentes."], "Nunca queres nada.": ["Agora não quero isto. E isso está certo para mim."], "Só sabes reclamar.": ["Não estou a reclamar. Só estou a tentar contar-te o que me está a custar."], "Se disseres que não, é porque não te importas comigo.": ["Importo-me, mas também tenho limites. E digo não."], "É só por diversão, ninguém vai saber.": ["Mesmo niguém sabendo, eu sei. Para mim não está bem."], "Vamos filmar, vai ser épico.": ["Não quero ser filmado nem fazer isso. Prefiro não participar."], "Uma vez não faz mal.": ["Eu decido o que é seguro para mim. Ainda que seja uma vez, escolho não fazer."], "Se não fizeres, estragas a brincadeira.": ["Podemos brincar de outra forma. Eu não quero participar nisso."], "Se fosses mesmo meu amigo, fazias isto por mim": ["Posso ser teu amigo e dizer não ao mesmo tempo."], "Se não fizeres, não andas connosco.": ["Um amigo aceita o outro mesmo quando ele diz não."], "Até os mais novos aceitam… e tu não?": ["Cada pessoa  tem o seu ritmo e deve ser respeitado."], "Já fizemos mil vezes e nunca aconteceu nada": ["Mesmo que nunca tenha acontecido nada, eu prefiro não arriscar."], "Se todos fizermos, tu também tens de fazer.": ["Eu escolho por mim. E escolho não fazer."], "Os outros não têm medo — só tu.": ["O meu medo é importante. E eu escolho não fazer."], "Fazes parte do grupo ou não?": ["Faço parte, mas não tenho de fazer tudo. Isto eu não quero fazer."], "Faz isso por mim...": ["Mesmo que goste de ti, não posso fazer algo que me deixe desconfortável."], "Um amigo verdadeiro não me deixava sozinho nesta.": ["Posso ser teu amigo, mas tenho de respeitar os meus limites."], "És um mau amigo se me deixares pendurado.": ["Ser amigo não é fazer tudo. E eu não quero fazer isto."], "Não sejas mal-educado.": ["Posso ser educado e dizer não ao mesmo tempo."], "Juro que vi o Ronaldo a fazer isto — se o Ronaldo faz, porque é que tu não fazes? Não és tu que gostas do Ronaldo?": ["O Ronaldo não decide por mim. Eu decido por mim."], "É uma tradição, toda a gente faz sempre assim.": ["Uma tradição não me obriga a fazer o que não quero."], "É uma coisa espetacular, experimenta! vai fazer-te sentir muito bem.": ["Eu decido o que quero experimentar e quando."], "Tens de decidir agora, não vais ter outra oportunidade.": ["Se não tenho tempo para pensar, a resposta é não."], "Se fizeres, dou-te cinco euros.": ["Não preciso de uma recompensa para fazer o que não quero."], "Aposto um euro em como vais gostar!": ["Não faço apostas com aquilo que não quero fazer. A minha resposta é não."], "Então fazemos só metade.": ["Metade ou tudo — a minha resposta continua a ser não."], "Cara ou coroa — se sair cara, fazes.": ["Não é uma questão de sorte. A minha resposta é não."], "Porque não queres? Explica lá.": ["Não preciso de explicar. Não quero — e isso chega."], "És mesmo especial, por isso sei que vais fazer isto.": ["Obrigado/a pelo elogio, mas mesmo assim não quero fazer."], "Se não fizeres, conto a todos aquilo que me contaste.": ["Não vou fazer. E se me ameaçares, vou contar a um adulto."], "A bola é minha. Ou fazes o que eu digo, ou vais embora.": ["A bola é tua, mas a decisão é minha. Prefiro não jogar a fazer o que não quero."]};
+  const MAP = {"Anda lá…": ["Não insistas, prefiro não fazer. A minha resposta é não."], "Só mais uma vez.": ["Mesmo que seja só mais uma vez, eu não quero repetir."], "Não custa nada.": ["Para mim custa, e isso importa. Prefiro não fazer"], "É só um bocadinho.": ["Eu decido o que quero fazer, não tem a ver se é muito ou pouco."], "Não sejas chato.": ["Estou só a dizer o que preciso. Não é ser chato"], "Não confias em mim?": ["Confio em ti — e mesmo assim não quero fazer isso."], "Depois de tudo o que fiz…": ["Eu agradeço o que fizeste, mas as ajudas não devem ser usadas para pressionar alguém a fazer algo que não quer."], "Toda a gente faz isso.": ["Não faz mal fazer diferente. Eu posso fazer diferente dos outros."], "És o único que não quer.": ["Prefiro ser eu próprio do que fazer algo só para encaixar"], "Ninguém diz que não.": ["Eu digo não e isso conta. Eu sou alguém."], "Vais ser o único diferente.": ["Ser diferente não tem mal. A minha decisão é não."], "O teu amigo aceitou.": ["Eu não sou o meu amigo. Eu decido por mim."], "Estás a exagerar.": ["Para mim não é exagero. O que sinto merece ser respeitado."], "És mesmo parvo por não quereres.": ["Não me insultes só porque eu não quero fazer o que tu queres."], "Estás confuso.": ["Não estou confuso. Eu sei o que sinto e sei o que quero."], "Não é assim tão grave.": ["Para mim é grave. E isso é o que conta."], "Estás a inventar.": ["O que estou a dizer é verdade para mim."], "És mesmo difícil.": ["Só porque não concordo, não quer dizer que seja difícil."], "És muito sensível.": ["Posso até ser mais sensível. É natural, porque as pessoas têm sensibilidades diferentes."], "Nunca queres nada.": ["Agora não quero isto. E isso está certo para mim."], "Só sabes reclamar.": ["Não estou a reclamar. Só estou a tentar contar-te o que me está a custar."], "Se disseres que não, é porque não te importas comigo.": ["Importo-me, mas também tenho limites. E digo não."], "É só por diversão, ninguém vai saber.": ["Mesmo niguém sabendo, eu sei. Para mim não está bem."], "Vamos filmar, vai ser épico.": ["Não quero ser filmado nem fazer isso. Prefiro não participar."], "Uma vez não faz mal.": ["Eu decido o que é seguro para mim. Ainda que seja uma vez, escolho não fazer."], "Se não fizeres, estragas a brincadeira.": ["Podemos brincar de outra forma. Eu não quero participar nisso."], "Se fosses mesmo meu amigo, fazias isto por mim": ["Posso ser teu amigo e dizer não ao mesmo tempo."], "Se não fizeres, não andas connosco.": ["Um amigo aceita o outro mesmo quando ele diz não."], "Até os mais novos aceitam… e tu não?": ["Cada pessoa  tem o seu ritmo e deve ser respeitado."], "Já fizemos mil vezes e nunca aconteceu nada": ["Mesmo que nunca tenha acontecido nada, eu prefiro não arriscar."], "Se todos fizermos, tu também tens de fazer.": ["Eu escolho por mim. E escolho não fazer."], "Os outros não têm medo — só tu.": ["O meu medo é importante. E eu escolho não fazer."], "Fazes parte do grupo ou não?": ["Faço parte, mas não tenho de fazer tudo. Isto eu não quero fazer."], "Faz isso por mim...": ["Mesmo que goste de ti, não posso fazer algo que me deixe desconfortável."], "Um amigo verdadeiro não me deixava sozinho nesta.": ["Posso ser teu amigo, mas tenho de respeitar os meus limites."], "És um mau amigo se me deixares pendurado.": ["Ser amigo não é fazer tudo. E eu não quero fazer isto."], "Não sejas mal-educado.": ["Posso ser educado e dizer não ao mesmo tempo."], "Juro que vi o Ronaldo a fazer isto — se o Ronaldo faz, porque é que tu não fazes? Não és tu que gostas do Ronaldo?": ["O Ronaldo não decide por mim. Eu decido por mim."], "É uma tradição, toda a gente faz sempre assim.": ["Uma tradição não me obriga a fazer o que não quero."], "É uma coisa espetacular, experimenta! vai fazer-te sentir muito bem.": ["Eu decido o que quero experimentar e quando."], "Tens de decidir agora, não vais ter outra oportunidade.": ["Se não tenho tempo para pensar, a resposta é não."], "Se fizeres, dou-te cinco euros.": ["Não preciso de uma recompensa para fazer o que não quero."], "Aposto um euro em como vais gostar!": ["Não faço apostas com aquilo que não quero fazer. A minha resposta é não."], "Então fazemos só metade.": ["Metade ou tudo — a minha resposta continua a ser não."], "Cara ou coroa — se sair cara, fazes.": ["Não é uma questão de sorte. A minha resposta é não."], "Porque não queres? Explica lá.": ["Não preciso de explicar. Não quero — e isso chega."], "És mesmo especial, por isso sei que vais fazer isto.": ["Obrigado/a pelo elogio, mas mesmo assim não quero fazer."], "Se não fizeres, conto a todos aquilo que me contaste.": ["Não vou fazer. E se me ameaçares, vou contar a um adulto."], "A bola é minha. Ou fazes o que eu digo, ou vais embora.": ["A bola é tua, mas a decisão é minha. Prefiro não jogar a fazer o que não quero."], "Bebe isto e ficas com uma energia incrível, vais ser o melhor do jogo!": ["Se preciso disto para ser melhor, não sou eu que estou a ganhar. Além disso, pode não me fazer bem. Não quero."], "\"Não\" não é resposta. Dá-me uma razão séria para não quereres.": ["\"Não\" é uma resposta. É a minha: não quero."]};
   if(!MAP || Object.keys(MAP).length===0){ alert('Não foi possível carregar as frases. Fecha e volta a abrir este ficheiro.'); return; }
 
   // Legenda de Emoções
@@ -2196,6 +2196,8 @@
     "Juro que vi o Ronaldo a fazer isto — se o Ronaldo faz, porque é que tu não fazes? Não és tu que gostas do Ronaldo?": "Legitimação",
     "É uma tradição, toda a gente faz sempre assim.":              "Legitimação por regras",
     "É uma coisa espetacular, experimenta! vai fazer-te sentir muito bem.":           "Sobrevalorização",
+    "Bebe isto e ficas com uma energia incrível, vais ser o melhor do jogo!": "Sobrevalorização",
+    "\"Não\" não é resposta. Dá-me uma razão séria para não quereres.": "Coerção da recusa",
     "Tens de decidir agora, não vais ter outra oportunidade.":     "Urgência",
     "Se fizeres, dou-te cinco euros.":                                    "Incentivo",
     "Aposto um euro em como vais gostar!":                          "Aposta",
@@ -2251,9 +2253,17 @@
       qBlocoTam = 0;
       return shuffle(pool.filter(x => x.cat===selectedCat)).map(f => ({...f, bloco:'treino'}));
     }
-    const byCat = {};
-    pool.forEach(f => { (byCat[f.cat] = byCat[f.cat] || []).push(f); });
-    const umaDeCada = shuffle(Object.keys(byCat).map(c => byCat[c][Math.floor(Math.random()*byCat[c].length)]));
+    // Avaliação: uma frase por família da Taxonomia ON-RE@L, de preferência
+    // diferente das que esta turma viu no reconhecimento (mesma turma e data).
+    const famDe = f => FAMILIA_REF[f.cat] || f.cat;
+    const vistas = frasesVistas();
+    const byFam = {};
+    pool.forEach(f => { (byFam[famDe(f)] = byFam[famDe(f)] || []).push(f); });
+    const umaDeCada = shuffle(Object.keys(byFam).map(k => {
+      const novas = byFam[k].filter(f => !vistas.has(f.txt));
+      const lista = novas.length ? novas : byFam[k];
+      return lista[Math.floor(Math.random()*lista.length)];
+    }));
     const resto = shuffle(pool.filter(f => !umaDeCada.includes(f)));
     qBlocoTam = umaDeCada.length;
     return [...umaDeCada.map(f => ({...f, bloco:'monitorizacao'})), ...resto.map(f => ({...f, bloco:'treino'}))];
@@ -2470,6 +2480,8 @@
     "Aposto um euro em como vais gostar!": "A aposta faz parecer que tens alguma coisa a ganhar — mas, para ganhares, primeiro tens de fazer o que não queres. O teu não não entra em apostas.",
     "Então fazemos só metade.": "Mudar o tamanho do pedido não muda o teu direito de recusar. O teu não continua a valer, seja metade ou tudo.",
     "Cara ou coroa — se sair cara, fazes.": "Transformar a decisão num jogo parece neutro — mas é uma maneira de contornar o teu não. A tua decisão não depende da sorte.",
+    "Bebe isto e ficas com uma energia incrível, vais ser o melhor do jogo!": "Esta frase promete que uma coisa te dá poderes, como mais energia, ser o melhor ou ser mais fixe, para que recusar pareça perder uma vantagem. Mas não sabes o que tem nem o que te faz. A decisão é tua, mesmo que te prometam ser o melhor.",
+    "\"Não\" não é resposta. Dá-me uma razão séria para não quereres.": "Quando dizem que «\"não\" não é resposta», estão a pôr-te na posição de ter de te justificar, como se o teu não só valesse com uma boa razão. Mas o não já é uma resposta completa. Não tens de convencer ninguém.",
     "Porque não queres? Explica lá.": "Não precisas de explicar o teu não. Quem recusa não deve nada a ninguém. O teu não é suficiente por si só.",
     "És mesmo especial, por isso sei que vais fazer isto.": "Elogiar antes de pedir é uma forma de pressão — cria uma sensação de obrigação. Um elogio genuíno não pede nada em troca.",
     "Se não fizeres, conto a todos aquilo que me contaste.": "Isto é chantagem: usa o medo para te obrigar. Quando alguém te ameaça, não tens de resolver sozinho — contar a um adulto de confiança é a resposta mais forte.",
@@ -2914,6 +2926,27 @@
     setTimeout(()=>{ el.className = 'speed-feedback-pop'; }, 750);
   }
 
+  // Frases vistas no reconhecimento, por turma e data (guardadas neste browser)
+  function chaveSessao(){
+    const t = getTurmaInfo();
+    return [t.agrupamento, t.escola, t.turma, t.data].map(x => String(x||'').toUpperCase().trim()).join('|');
+  }
+  function registarVista(txt){
+    try{
+      const o = JSON.parse(localStorage.getItem('onreal_vistas') || '{}');
+      const c = chaveSessao();
+      o[c] = o[c] || [];
+      if(!o[c].includes(txt)) o[c].push(txt);
+      localStorage.setItem('onreal_vistas', JSON.stringify(o));
+    }catch(e){}
+  }
+  function frasesVistas(){
+    try{
+      const o = JSON.parse(localStorage.getItem('onreal_vistas') || '{}');
+      return new Set(o[chaveSessao()] || []);
+    }catch(e){ return new Set(); }
+  }
+
   // Explicações das frases duvidosas (aprovadas uma a uma, nov. 2026)
   const EXPL_DUVIDOSAS = {
     'Estou só a tentar ajudar…': 'Pode ser ajuda a sério. Depende do tom e do que acontece a seguir: se a pessoa ouve o teu não e para, é ajuda. Se continua a insistir, a ajuda virou pressão.',
@@ -3010,6 +3043,7 @@
       else          { comboEl.style.display='none'; }
     }
     if(sCombo>=3) spawnConfetti();
+    if(item.tipo === 'pressao') registarVista(item.txt);
     mostrarPausa(item, tipo, acertou);
   }
 
@@ -3136,6 +3170,11 @@
   }
 
   // Página de entrada
+  function guardarTurma(){
+    try{ localStorage.setItem('onreal_turma', JSON.stringify(getTurmaInfo())); }catch(e){}
+  }
+  document.getElementById('btnGoAssertivas')?.addEventListener('click', guardarTurma);
+  document.getElementById('btnGoVelocidade')?.addEventListener('click', guardarTurma);
   document.getElementById('btnGoAssertivas')?.addEventListener('click', ()=> showScreen('cat'));
   // Botões de quantidade
   document.querySelectorAll('.qtd-opt').forEach(btn => {
@@ -3190,6 +3229,38 @@
   // Pré-preencher data de hoje
   const _inputData = document.getElementById('inputData');
   if(_inputData && !_inputData.value) _inputData.value = new Date().toISOString().slice(0,10);
+
+  // Propor os dados da última sessão, com confirmação (evita registar na turma errada)
+  (function(){
+    let t = null;
+    try{ t = JSON.parse(localStorage.getItem('onreal_turma') || 'null'); }catch(e){}
+    if(!t || !t.turma) return;
+    const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.value = v; };
+    set('inputAgrupamento', t.agrupamento); set('inputEscola', t.escola); set('inputTurma', t.turma);
+    set('inputNAlunos', t.n_alunos); set('inputProfessor', t.professor);
+    const box = document.querySelector('.turma-identify-box');
+    const fields = document.querySelector('.turma-identify-fields');
+    if(!box || !fields) return;
+    const dataTxt = (t.data || '').split('-').reverse().join('/');
+    const faixa = document.createElement('div');
+    faixa.id = 'faixaTurma';
+    faixa.style.cssText = 'background:#fff7ed;border:2px solid #f59e0b;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;color:#1e1b4b';
+    const p = document.createElement('div');
+    p.style.marginBottom = '8px';
+    const b = document.createElement('b'); b.textContent = t.turma + (t.escola ? ' (' + t.escola + ')' : '');
+    p.append('Dados da última sessão: ', b, dataTxt ? ', ' + dataTxt + '. ' : '. ', 'É a mesma turma?');
+    const sim = document.createElement('button'); sim.type = 'button'; sim.textContent = 'Sim, continuar';
+    const nao = document.createElement('button'); nao.type = 'button'; nao.textContent = 'Não, é outra turma';
+    [sim, nao].forEach(x => { x.style.cssText = 'margin-right:8px;padding:8px 14px;border-radius:10px;border:1.5px solid #f59e0b;background:#fff;font-weight:700;cursor:pointer'; });
+    sim.onclick = () => faixa.remove();
+    nao.onclick = () => {
+      ['inputTurma','inputNAlunos'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+      faixa.remove();
+      document.getElementById('inputTurma')?.focus();
+    };
+    faixa.append(p, sim, nao);
+    box.insertBefore(faixa, fields);
+  })();
 
   showScreen('home');
   // Som de entrada — toca no primeiro clique (browser exige gesto do utilizador)
