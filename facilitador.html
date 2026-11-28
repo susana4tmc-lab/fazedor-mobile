@@ -3047,7 +3047,7 @@
       sCombo++; sCorrect++;
       if(flashEl){
         flashEl.className='speed-flash ok';
-        flashEl.textContent = '✅ Correto!' + (sCombo>=3 ? ` 🔥 Combo ×${sCombo}!` : '');
+        flashEl.textContent = '✅ Correto!';
       }
       document.querySelector(`.speed-btn[data-tipo="${tipo}"]`)?.classList.add('flash-ok');
       setTimeout(()=>document.querySelector(`.speed-btn[data-tipo="${tipo}"]`)?.classList.remove('flash-ok'),250);
@@ -3067,11 +3067,7 @@
     if(scoreNum) scoreNum.textContent = sCorrect+sWrong;
     if(correctEl) correctEl.textContent = sCorrect;
     if(wrongEl)   wrongEl.textContent   = sWrong;
-    if(comboEl){
-      if(sCombo>=2){ comboEl.style.display=''; if(comboNum) comboNum.textContent=sCombo; }
-      else          { comboEl.style.display='none'; }
-    }
-    if(sCombo>=3) spawnConfetti();
+    if(comboEl) comboEl.style.display='none';
     mostrarPausa(item, tipo, acertou);
   }
 
