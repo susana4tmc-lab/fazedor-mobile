@@ -2271,10 +2271,14 @@
 
   function buildChoices(item){
     const correct = MAP[item.txt][0];
+    // As opções erradas vêm só de frases de OUTRAS famílias da Taxonomia:
+    // uma resposta de uma frase da mesma família pode estar igualmente certa.
+    const famDe = cat => FAMILIA_REF[cat] || cat;
+    const famItem = famDe(item.cat);
     const distractors = new Set();
-    Array.from(CAT_RESP[item.cat]||[]).forEach(r=>{ if(r!==correct) distractors.add(r); });
-    CATS.filter(c=>c!==item.cat).forEach(c=>{
-      Array.from(CAT_RESP[c]||[]).forEach(r=>distractors.add(r));
+    Object.keys(MAP).forEach(txt => {
+      if (famDe(categorizar(txt)) === famItem) return;
+      (MAP[txt] || []).forEach(r => { if (r !== correct) distractors.add(r); });
     });
     const dist = shuffle(Array.from(distractors)).slice(0,3);
     return shuffle([correct, ...dist]);
