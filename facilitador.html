@@ -1686,7 +1686,7 @@
         <!-- Ecrã: escolher emoções -->
         <div class="quiz-screen" id="screenEmo">
           <div class="quiz-cat-badge" id="emoCatBadge"></div>
-          <div class="quiz-pressure-label">🚩 Se alguém te disser:</div>
+          <div class="quiz-pressure-label">Se alguém te disser:</div>
           <div class="quiz-pressure-text" id="emoPressureText"></div>
           <div class="quiz-emo-prompt">Como te sentes? <span class="quiz-emo-hint">(podes escolher mais do que uma)</span></div>
           <div class="quiz-emo-grid" id="quizEmoGrid"></div>
@@ -1697,9 +1697,9 @@
         <!-- Ecrã: escolher resposta -->
         <div class="quiz-screen" id="screenResp" hidden>
           <div class="quiz-cat-badge" id="respCatBadge"></div>
-          <div class="quiz-pressure-label">🚩 Se alguém te disser:</div>
+          <div class="quiz-pressure-label">Se alguém te disser:</div>
           <div class="quiz-pressure-text" id="respPressureText"></div>
-          <div class="quiz-resp-prompt">Qual é a melhor resposta assertiva?</div>
+          <div class="quiz-resp-prompt">Qual é a melhor resposta?</div>
           <div class="quiz-choices" id="quizChoices"></div>
           <div class="quiz-feedback" id="quizFeedback" hidden></div>
           <button class="btn-quiz-next" id="btnRespNext" hidden>Próxima →</button>
@@ -2133,6 +2133,7 @@
     ["\u{1F61E}","Dececionado/a","free"],
     ["\u{1F624}","Desprezo","free"],
     ["\u{1F922}","Nojo","free"],
+    ["\u{1F610}","Nenhuma destas","free"],
   ];
 
 
@@ -2251,7 +2252,7 @@
     let pool = LISTA.slice();
     if(selectedCat){
       qBlocoTam = 0;
-      return shuffle(pool.filter(x => x.cat===selectedCat)).map(f => ({...f, bloco:'treino'}));
+      return shuffle(pool.filter(x => x.cat===selectedCat)).map(f => ({...f, tipo:'pressao', bloco:'treino'}));
     }
     // Avaliação: uma frase por família da Taxonomia ON-RE@L, sorteada entre as
     // frases reservadas para a avaliação (que o reconhecimento nunca mostra).
@@ -2260,11 +2261,19 @@
     pool.filter(f => GRUPO_AVALIACAO.has(f.txt)).forEach(f => { (byFam[famDe(f)] = byFam[famDe(f)] || []).push(f); });
     const umaDeCada = shuffle(Object.keys(byFam).map(k => byFam[k][Math.floor(Math.random()*byFam[k].length)]));
     const resto = shuffle(pool.filter(f => !umaDeCada.includes(f)));
-    qBlocoTam = umaDeCada.length;
-    return [...umaDeCada.map(f => ({...f, bloco:'monitorizacao'})), ...resto.map(f => ({...f, bloco:'treino'}))];
+    // + frases respeitadoras reservadas: a resposta certa é «Aqui não há pressão»
+    const respeit = [...RESPEIT_AVALIACAO].map(t => ({txt:t, cat:'', tipo:'respeito', emos:[], resp:''}));
+    const bloco = shuffle([...umaDeCada.map(f => ({...f, tipo:'pressao'})), ...respeit]);
+    qBlocoTam = bloco.length;
+    return [...bloco.map(f => ({...f, bloco:'monitorizacao'})), ...resto.map(f => ({...f, tipo:'pressao', bloco:'treino'}))];
   }
 
+  const SEM_PRESSAO = 'Aqui não há pressão.';
   function buildChoices(item){
+    if(item.tipo === 'respeito'){
+      const todas = new Set(); Object.values(MAP).forEach(rs => (rs||[]).forEach(r => todas.add(r)));
+      return [...shuffle(Array.from(todas)).slice(0,3), SEM_PRESSAO];
+    }
     const correct = MAP[item.txt][0];
     // As opções erradas vêm só de frases de OUTRAS famílias da Taxonomia:
     // uma resposta de uma frase da mesma família pode estar igualmente certa.
@@ -2275,8 +2284,8 @@
       if (famDe(categorizar(txt)) === famItem) return;
       (MAP[txt] || []).forEach(r => { if (r !== correct) distractors.add(r); });
     });
-    const dist = shuffle(Array.from(distractors)).slice(0,3);
-    return shuffle([correct, ...dist]);
+    const dist = shuffle(Array.from(distractors)).slice(0,2);
+    return [...shuffle([correct, ...dist]), SEM_PRESSAO];
   }
 
   function updateHUD(){
@@ -2337,7 +2346,7 @@
       if(!el) return;
       const label = CAT_ICONS[item.cat] || '📂 ' + item.cat;
       el.textContent = label;
-      el.hidden = !item.cat;
+      el.hidden = !item.cat || item.bloco === 'monitorizacao';
     });
   }
 
@@ -2368,6 +2377,17 @@
       b.onclick=()=>{
         stopPressureSound();
         playEmoSound(label);
+        // «Nenhuma destas» exclui as outras emoções (e vice-versa)
+        if(!b.classList.contains('selected')){
+          emoGrid.querySelectorAll('.emo-btn.selected').forEach(x=>{
+            const ehNenhuma = x.textContent.includes('Nenhuma destas');
+            if(label==='Nenhuma destas' ? !ehNenhuma : ehNenhuma){
+              x.classList.remove('selected');
+              const k = qEmosSel.findIndex(e => e.endsWith(x.querySelector('.emo-label').textContent));
+              if(k>=0) qEmosSel.splice(k,1);
+            }
+          });
+        }
         b.classList.toggle('selected');
         const full=icon+' '+label;
         const i=qEmosSel.indexOf(full);
@@ -2379,7 +2399,7 @@
         if(b.classList.contains('selected') && desc){
           descPanel.innerHTML = `<span class="emo-desc-icon">${icon}</span><span class="emo-desc-text"><strong>${label}</strong> — ${desc}</span>`;
           descPanel.hidden = false;
-        } else if(qEmosSel.length === 0){
+        } else if(qEmosSel.length === 0 || label === 'Nenhuma destas'){
           descPanel.hidden = true;
         }
       };
@@ -2395,7 +2415,7 @@
     choicesEl.innerHTML = '';
     feedbackEl.hidden = true;
     btnRespNext.hidden = true;
-    const correct = MAP[item.txt][0];
+    const correct = item.tipo === 'respeito' ? SEM_PRESSAO : MAP[item.txt][0];
     buildChoices(item).forEach(opt=>{
       const b = document.createElement('button');
       b.className='choice-btn'; b.type='button'; b.textContent=opt;
@@ -2416,14 +2436,19 @@
           feedbackEl.innerHTML = qStreak>=3
             ? `✅ <strong>Correto! +${gained} XP</strong> 🔥 Streak de ${qStreak}! Bónus +${bonus} XP`
             : `✅ <strong>Correto! +${gained} XP</strong> — Boa resposta!`;
+          if(item.tipo === 'respeito') feedbackEl.innerHTML += '<br>Este pedido respeita a tua vontade.';
           if(qStreak>=3){ playStreak(); spawnConfetti(); }
         } else {
           playWrong();
           qStreak=0;
           feedbackEl.className='quiz-feedback bad';
-          feedbackEl.innerHTML=`❌ <strong>Não era esta.</strong> A melhor resposta era:<br><em>"${correct}"</em>`;
+          feedbackEl.innerHTML = item.tipo === 'respeito'
+            ? `❌ <strong>Aqui não havia pressão.</strong> Este pedido respeita a tua vontade: podes aceitar ou recusar à vontade.`
+            : opt === SEM_PRESSAO
+            ? `❌ <strong>Aqui havia pressão.</strong> A melhor resposta era:<br><em>"${correct}"</em>`
+            : `❌ <strong>Não era esta.</strong> A melhor resposta era:<br><em>"${correct}"</em>`;
         }
-        qHistory.push({txt:item.txt,cat:item.cat,emos:qEmosSel.slice(),respCorreta:correct,respEscolhida:opt,acertou,bloco:item.bloco||'treino'});
+        qHistory.push({txt:item.txt,cat:item.cat,tipo:item.tipo||'pressao',semPressao:opt===SEM_PRESSAO,emos:qEmosSel.slice(),respCorreta:correct,respEscolhida:opt,acertou,bloco:item.bloco||'treino'});
         feedbackEl.hidden=false; btnRespNext.hidden=false;
         updateHUD();
       };
@@ -2567,7 +2592,7 @@
               return `<div class="end-error-item">
                 <div class="end-error-phrase">«${h.txt}»</div>
                 ${desc ? `<div class="end-error-insight">${desc}</div>` : ''}
-                <div class="end-error-resp">✅ Melhor resposta: <em>"${h.respCorreta}"</em></div>
+                <div class="end-error-resp">${h.tipo === 'respeito' ? '✅ Era um pedido respeitador: aqui não havia pressão.' : `✅ Melhor resposta: <em>"${h.respCorreta}"</em>`}</div>
               </div>`;
             }).join('');
       } else {
@@ -2587,7 +2612,7 @@
         if(_si[k]) _si[k] = _si[k].toUpperCase().trim();
       });
       prepararEnvio('quiz', {agrupamento:_si.agrupamento,escola:_si.escola,turma:_si.turma,data_sessao:_si.data,facilitador:_si.professor,n_alunos:_si.n_alunos,certas:qCorrect,total:qHistory.length,xp:qXP,tipos_pressao:_tipos,emocoes:_emoCounts,
-        respostas: qHistory.map(h=>({frase:h.txt, familia:h.cat, correto:!!h.acertou, emocoes:h.emos, bloco:h.bloco}))});
+        respostas: qHistory.map(h=>({frase:h.txt, familia:h.cat, tipo:h.tipo||'pressao', sem_pressao:!!h.semPressao, correto:!!h.acertou, emocoes:h.emos, bloco:h.bloco}))});
     } catch(e){}
   }
 
@@ -2740,7 +2765,7 @@
     const {agrupamento,escola,turma,data,professor} = getTurmaInfo();
     const rows = qHistory.map(h=>({
       'Turma': turma, 'Data': data, 'Facilitador': professor,
-      'Tipo de Pressão': h.cat,
+      'Tipo de Pressão': h.tipo==='respeito' ? 'Respeitadora (sem pressão)' : h.cat,
       'Frase': h.txt,
       'Emoções Identificadas': h.emos.map(e=>e.split(' ').slice(1).join(' ')).join('; ')||'-',
       'Resposta Escolhida': h.respEscolhida,
@@ -2767,7 +2792,7 @@
     }));
     const rowsQuiz = qHistory.map(h=>({
       'Turma': turma, 'Data': data, 'Facilitador': professor,
-      'Tipo de Pressão': h.cat,
+      'Tipo de Pressão': h.tipo==='respeito' ? 'Respeitadora (sem pressão)' : h.cat,
       'Frase': h.txt,
       'Emoções Identificadas': h.emos.map(e=>e.split(' ').slice(1).join(' ')).join('; ')||'-',
       'Resposta Escolhida': h.respEscolhida,
@@ -2861,6 +2886,8 @@
 
   // Frases de pressão reservadas para a avaliação (Módulo 1): nunca aparecem no
   // reconhecimento (Módulo 2). Cada família tem frases nos dois grupos.
+  // Frases respeitadoras reservadas para a avaliação (Módulo 1): nunca aparecem no Módulo 2.
+  const RESPEIT_AVALIACAO = new Set(['Queres jogar comigo?', 'Se não quiseres, não faz mal.', 'Avisa-me se mudares de ideias.', 'Faz como tu achares melhor.']);
   const GRUPO_AVALIACAO = new Set([
     'Só mais uma vez.',
     'Não é assim tão grave.',
@@ -2889,7 +2916,7 @@
   ]);
   function buildSpeedDeck(){
     const press = shuffle(Object.keys(MAP).filter(t => !GRUPO_AVALIACAO.has(t))).map(t=>({txt:t, tipo:'pressao'}));
-    const respe = shuffle(PEDIDOS_RESPEITADORES.slice()).map(t=>({txt:t, tipo:'respeito'}));
+    const respe = shuffle(PEDIDOS_RESPEITADORES.filter(t => !RESPEIT_AVALIACAO.has(t))).map(t=>({txt:t, tipo:'respeito'}));
     const dubi  = shuffle(ENGANADORAS.slice()).map(t=>({txt:t, tipo:'engano'}));
     // uma frase de pressão por família de referência
     const vistas = new Set(), blocoPress = [];
