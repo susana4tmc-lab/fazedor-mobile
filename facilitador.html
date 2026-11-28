@@ -2448,6 +2448,13 @@
             ? `❌ <strong>Aqui havia pressão.</strong> A melhor resposta era:<br><em>"${correct}"</em>`
             : `❌ <strong>Não era esta.</strong> A melhor resposta era:<br><em>"${correct}"</em>`;
         }
+        // No bloco de avaliação, a família só aparece depois da resposta
+        if(item.bloco === 'monitorizacao' && item.tipo !== 'respeito' && item.cat){
+          const fam = document.createElement('div');
+          fam.className = 'quiz-cat-badge'; fam.style.marginTop = '10px';
+          fam.textContent = CAT_ICONS[item.cat] || ('📂 ' + item.cat);
+          feedbackEl.appendChild(fam);
+        }
         qHistory.push({txt:item.txt,cat:item.cat,tipo:item.tipo||'pressao',semPressao:opt===SEM_PRESSAO,emos:qEmosSel.slice(),respCorreta:correct,respEscolhida:opt,acertou,bloco:item.bloco||'treino'});
         feedbackEl.hidden=false; btnRespNext.hidden=false;
         updateHUD();
