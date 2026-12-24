@@ -1283,6 +1283,23 @@
     .home-game-btn:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(154,52,18,0.5); }
     .home-game-icon { font-size: 38px; flex: 0 0 auto; }
     .home-game-label { font-size: 17px; font-weight: 800; color: #fff; }
+    .fim-acoes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .fim-acoes .btn-secondary { font-size:16px; padding:12px 22px; }
+    .abre-rever[hidden] { display:none; }
+    .dlg { border:0; border-radius:20px; padding:26px 28px; width:min(92vw,760px); color:#1e1b4b; background:#fff; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .dlg::backdrop { background:rgba(15,23,42,.72); }
+    .dlg h2 { margin:0 0 4px; font-size:20px; }
+    .dlg p { margin:0 0 18px; font-size:17px; line-height:1.45; }
+    .dlg .so-ver { font-size:14px; color:#56606b; }
+    .dlg-bts { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-top:20px; }
+    .dlg-bts button { font:inherit; font-size:16px; font-weight:800; padding:12px 20px; border-radius:12px; border:1.5px solid #c7c9e8; background:#fff; color:#1e1b4b; cursor:pointer; }
+    .dlg-bts button.p { background:#1b5e20; border-color:#1b5e20; color:#fff; }
+    .dlg-bts button:disabled { opacity:.4; cursor:default; }
+    .rv-frase { font-size:clamp(22px,3.4vw,34px); font-weight:800; line-height:1.3; margin:6px 0 16px; }
+    .rv-l { font-size:18px; line-height:1.5; margin:0 0 10px; }
+    .rv-l b { display:inline; }
+    .copia-excel { margin-top:14px; padding:14px 26px; border:2px solid #b45309; border-radius:14px; background:#fff7ed; color:#7a3a05; font:inherit; font-size:17px; font-weight:800; cursor:pointer; }
+    .copia-excel[hidden] { display:none; }
     .home-game-mod { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ffe2b8; }
     .home-game-desc { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 2px; }
     .home-tagline {
@@ -1516,6 +1533,19 @@
 <!-- ══════════════════════════════════════════════
      ECRÃ 1: PÁGINA DE ENTRADA
 ══════════════════════════════════════════════ -->
+<dialog class="dlg" id="rever" aria-labelledby="rvTit">
+  <h2 id="rvTit"></h2>
+  <p class="so-ver">Só para rever com a turma: as respostas dadas não mudam.</p>
+  <div class="rv-frase" id="rvFrase"></div>
+  <div id="rvCorpo"></div>
+  <div class="dlg-bts"><button type="button" id="rvAnt">◀ Anterior</button><button type="button" class="p" id="rvFecha">Voltar à atividade</button><button type="button" id="rvSeg">Seguinte ▶</button></div>
+</dialog>
+<dialog class="dlg" id="sair" aria-labelledby="sairTit">
+  <h2 id="sairTit"></h2>
+  <p id="sairTxt"></p>
+  <div class="dlg-bts"><button type="button" id="sairSim"></button><button type="button" class="p" id="sairNao"></button></div>
+</dialog>
+
 <div id="screen-home" class="app-screen">
   <div class="home-wrap">
     <div class="home-brand">
@@ -1675,6 +1705,7 @@
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
         </div>
         <div class="hud-stats">
+          <button type="button" class="btn-secondary abre-rever" data-rever="quiz" style="font-size:12px;padding:6px 14px" hidden>↩ Rever frases</button>
           <button class="btn-secondary" id="btnQuizFinish" style="font-size:12px;padding:6px 14px">⏹️ Terminar</button>
         </div>
       </div>
@@ -1714,16 +1745,11 @@
           <div class="quiz-end-emos" id="endEmos"></div>
           <div class="end-errors" id="endErrors" hidden></div>
           <div id="envioQuizBox" style="margin-top:18px;text-align:center">
-            <button class="btn-action" id="btnEnviarQuiz" style="background:linear-gradient(135deg,#2e7d32,#1b5e20);border-color:transparent;color:#fff;font-size:15px">📤 Enviar dados</button>
-            <div id="envioQuizMsg" style="margin-top:8px;font-size:13px;font-weight:700"></div>
+            <button class="btn-action" id="btnEnviarQuiz" style="background:linear-gradient(135deg,#2e7d32,#1b5e20);border-color:transparent;color:#fff;font-size:20px;padding:16px 36px;font-weight:900;border-radius:14px">📤 Enviar dados</button>
+            <div id="envioQuizMsg" style="margin-top:8px;font-size:15px;font-weight:700"></div>
+            <button type="button" class="copia-excel" id="copiaQuiz" hidden>⬇ Guardar os dados em Excel</button>
           </div>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-            <button class="btn-action" id="btnRestart" style="background:linear-gradient(135deg,#ea580c,#9a3412);border-color:transparent;color:#fff;font-size:20px;padding:18px 38px;font-weight:900;box-shadow:0 6px 20px rgba(154,52,18,0.45);border-radius:14px">🔄 Jogar outra vez</button>
-          </div>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-            <button class="btn-action" id="btnExportSessionQuiz" style="background:linear-gradient(135deg,#059669,#047857);border-color:transparent;color:#fff;font-size:14px;padding:11px 20px;font-weight:800;border-radius:14px">📥 Exportar sessão completa (Excel)</button>
-            <button class="btn-secondary" id="btnExportQuiz" style="font-size:12px;padding:7px 16px">📊 Só este exercício</button>
-          </div>
+          <div class="fim-acoes"><button type="button" class="btn-secondary abre-rever" data-rever="quiz">↩ Rever as frases</button></div>
         </div>
 
       </div><!-- /quiz-stage -->
@@ -1795,6 +1821,7 @@
           <button class="btn-speed-start pd-next" id="btnPdNext">Seguinte ▶</button>
         </div>
         <div style="text-align:center;margin-top:12px">
+          <button type="button" class="btn-secondary abre-rever" data-rever="speed" style="font-size:13px;padding:8px 20px" hidden>↩ Rever frases</button>
           <button class="btn-secondary" id="btnSpeedFinish" style="font-size:13px;padding:8px 20px">⏹️ Terminar atividade</button>
         </div>
       </div>
@@ -1812,17 +1839,11 @@
         </div>
         <div class="speed-end-errors" id="speedEndErrors"></div>
         <div id="envioSpeedBox" style="margin-top:18px;text-align:center">
-          <button class="btn-action" id="btnEnviarSpeed" style="background:linear-gradient(135deg,#2e7d32,#1b5e20);border-color:transparent;color:#fff;font-size:15px">📤 Enviar dados</button>
-          <div id="envioSpeedMsg" style="margin-top:8px;font-size:13px;font-weight:700"></div>
+          <button class="btn-action" id="btnEnviarSpeed" style="background:linear-gradient(135deg,#2e7d32,#1b5e20);border-color:transparent;color:#fff;font-size:20px;padding:16px 36px;font-weight:900;border-radius:14px">📤 Enviar dados</button>
+          <div id="envioSpeedMsg" style="margin-top:8px;font-size:15px;font-weight:700"></div>
+            <button type="button" class="copia-excel" id="copiaSpeed" hidden>⬇ Guardar os dados em Excel</button>
         </div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-          <button class="btn-action" id="btnSpeedRestart" style="background:linear-gradient(135deg,#ea580c,#9a3412);border-color:transparent;color:#fff;font-size:18px;padding:14px 28px;font-weight:900;box-shadow:0 6px 20px rgba(154,52,18,0.45);border-radius:14px">🔄 Jogar outra vez</button>
-          <button class="btn-secondary" id="btnSpeedRetry">↩️ Repetir só os erros</button>
-        </div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
-          <button class="btn-action" id="btnExportSession" style="background:linear-gradient(135deg,#059669,#047857);border-color:transparent;color:#fff;font-size:14px;padding:11px 20px;font-weight:800;border-radius:14px">📥 Exportar sessão completa (Excel)</button>
-          <button class="btn-secondary" id="btnExportAllSessions" style="font-size:12px;padding:7px 16px">📊 Exportar todas as sessões</button>
-        </div>
+        <div class="fim-acoes"><button type="button" class="btn-secondary abre-rever" data-rever="speed">↩ Rever as frases</button><button type="button" class="btn-secondary" id="btnParaM2">Seguir para o Módulo 2 →</button></div>
       </div>
 
     </section>
@@ -1837,7 +1858,7 @@
   </div>
 </div>
 
-<script src="/escolas.js" data-campos="inputAgrupamento:inputEscola"></script>
+<script src="/escolas.js" data-campos="inputAgrupamento:inputEscola:inputTurma" data-anos="5-6"></script>
 <script>
 (function(){
 
@@ -2450,6 +2471,7 @@
           feedbackEl.appendChild(fam);
         }
         qHistory.push({txt:item.txt,cat:item.cat,tipo:item.tipo||'pressao',semPressao:opt===SEM_PRESSAO,emos:qEmosSel.slice(),respCorreta:correct,respEscolhida:opt,acertou,bloco:item.bloco||'treino'});
+        botoesRever();
         feedbackEl.hidden=false; btnRespNext.hidden=false;
         updateHUD();
       };
@@ -2522,7 +2544,7 @@
     'Ataque pessoal':                       ['Muito bem! Não te deixaste abalar pelos ataques! 💪', 'Quase — insultos não mudam a tua resposta!', 'Tens toda a razão em dizer não — mesmo quando te atacam!'],
     'Pressão para comportamentos de risco': ['Fantástico! Soubeste reconhecer o perigo! ⚠️', 'Continua — o teu instinto de cautela é importante!', 'O teu cuidado faz sentido — não o ignores!'],
     'Culpa / vergonha':                     ['Excelente! Não te deixaste envergonhar! 🌟', 'Quase lá — defender os teus limites nunca é errado!', 'Sentir culpa não significa que erraste — continua!'],
-    '':                                     ['Fantástico! És um campeão da assertividade! 🏆', 'Muito bem! Continua a praticar! 💪', 'Boa tentativa! Tenta outra vez! 🎯'],
+    '':                                     ['Fantástico! És um campeão da assertividade! 🏆', 'Muito bem! Continua a praticar! 💪', 'Bom trabalho! Vamos falar das que falharam. 🎯'],
   };
 
   let qTerminado=false;
@@ -2642,11 +2664,20 @@
     if(estado==='espera'){ b.style.display=''; b.disabled=false; b.textContent='📤 Enviar dados'; m.style.color='#b45309'; m.textContent='Os dados desta atividade ainda não foram enviados.'; }
     if(estado==='a_enviar'){ b.disabled=true; b.textContent='A enviar…'; m.style.color='var(--muted)'; m.textContent=''; }
     if(estado==='ok'){ b.disabled=true; b.textContent='✔️ Dados enviados'; m.style.color='#15803d'; m.textContent='✓ Dados enviados para o dashboard. Não é preciso enviar de novo.'; }
-    if(estado==='erro'){ b.style.display=''; b.disabled=false; b.textContent='🔄 Tentar de novo'; m.style.color='#b91c1c'; m.textContent='Não foi possível enviar — verifique a internet e tente de novo.'; }
+    if(estado==='erro'){ e.falhas=(e.falhas||0)+1; b.style.display=''; b.disabled=false; b.textContent='🔄 Tentar de novo'; m.style.color='#b91c1c'; m.textContent=e.falhas<2?'Os dados não foram enviados. Verifique a internet e tente novamente.':'Continua a não ser possível enviar os dados. Guarde-os em Excel, para não os perder.'; }
+    document.getElementById(qual==='quiz'?'copiaQuiz':'copiaSpeed').hidden = estado==='ok' || estado==='espera' || (e.falhas||0)<2;
   }
+  // Cópia em Excel: só aparece quando o envio falha duas vezes
+  function guardarCopia(qual){
+    const e = envios[qual], m = document.getElementById(e.msg);
+    ONREAL_copia(e.tabela, e.corpo, qual==='quiz' ? 'Fazedor Módulo 2' : 'Fazedor Módulo 1');
+    e.copiado = true; m.style.color='#15803d'; m.textContent='Cópia guardada no computador. Quando houver internet, envie-a no Portal: «A minha equipa», ponto 3. Não é preciso preencher nada de novo.';
+  }
+  document.getElementById('copiaQuiz').onclick = () => guardarCopia('quiz');
+  document.getElementById('copiaSpeed').onclick = () => guardarCopia('speed');
   function prepararEnvio(qual, corpo){
     const e = envios[qual];
-    e.corpo = corpo; e.enviado = false; e.aEnviar = false;
+    e.corpo = corpo; e.enviado = false; e.aEnviar = false; e.copiado = false; e.falhas = 0;
     estadoEnvio(qual, 'espera');
   }
   async function enviarDados(qual){
@@ -2672,7 +2703,7 @@
   }
 
   function startQuiz(){
-    qDeck=buildQuizDeck(); qIdx=0; qXP=0; qStreak=0; qCorrect=0; qHistory=[]; qTerminado=false; qAvisoBloco=false;
+    qDeck=buildQuizDeck(); qIdx=0; qXP=0; qStreak=0; qCorrect=0; qHistory=[]; qTerminado=false; qAvisoBloco=false; botoesRever();
     const quizStart = document.getElementById('quizStart');
     const quizHud   = document.getElementById('quizHud');
     if(quizStart) quizStart.hidden = true;
@@ -2698,10 +2729,6 @@
     if(screenEnd)  screenEnd.hidden  = true;
   }
 
-  document.getElementById('btnQuizMenuEmo')?.addEventListener('click', showQuizStart);
-  document.getElementById('btnQuizMenuResp')?.addEventListener('click', showQuizStart);
-  document.getElementById('btnQuizMenu')?.addEventListener('click', showQuizStart);
-  document.getElementById('btnRestart')?.addEventListener('click', showQuizStart);
 
   function spawnConfetti(){
     const wrap=document.createElement('div'); wrap.className='confetti-wrap';
@@ -2760,70 +2787,8 @@
 
   function labelTipo(t){ return t==='respeito'?'Respeitadora':t==='engano'?'Duvidosa':'Pressão'; }
 
-  function exportQuiz(){
-    if(!qHistory.length){ alert('Ainda não completaste nenhuma pergunta.'); return; }
-    const {agrupamento,escola,turma,data,professor} = getTurmaInfo();
-    const rows = qHistory.map(h=>({
-      'Turma': turma, 'Data': data, 'Facilitador': professor,
-      'Tipo de Pressão': h.tipo==='respeito' ? 'Respeitadora (sem pressão)' : h.cat,
-      'Frase': h.txt,
-      'Emoções Identificadas': h.emos.map(e=>e.split(' ').slice(1).join(' ')).join('; ')||'-',
-      'Resposta Escolhida': h.respEscolhida,
-      'Resposta Correta': h.respCorreta,
-      'Acertou': h.acertou?'Sim':'Não',
-      'Módulo': 'Quiz assertividade'
-    }));
-    const fn = `onreal_quiz_${turma||'sessao'}_${data}.csv`;
-    downloadCSV(toCSV(rows), fn);
-  }
-
-  function exportSessaoCompleta(){
-    const {agrupamento,escola,turma,data,professor} = getTurmaInfo();
-    const rowsAtiv = sSessionLog.map(r=>({
-      'Turma': turma, 'Data': data, 'Facilitador': professor,
-      'Tipo de Pressão': '-',
-      'Frase': r.frase,
-      'Emoções Identificadas': '-',
-      'Resposta Escolhida': labelTipo(r.categoriaEscolhida),
-      'Resposta Correta': labelTipo(r.categoriaCorreta),
-      'Acertou': r.acertou?'Sim':'Não',
-      'Módulo': 'Atividade identificação',
-      'Tempo Resposta (s)': r.tempoResposta
-    }));
-    const rowsQuiz = qHistory.map(h=>({
-      'Turma': turma, 'Data': data, 'Facilitador': professor,
-      'Tipo de Pressão': h.tipo==='respeito' ? 'Respeitadora (sem pressão)' : h.cat,
-      'Frase': h.txt,
-      'Emoções Identificadas': h.emos.map(e=>e.split(' ').slice(1).join(' ')).join('; ')||'-',
-      'Resposta Escolhida': h.respEscolhida,
-      'Resposta Correta': h.respCorreta,
-      'Acertou': h.acertou?'Sim':'Não',
-      'Módulo': 'Quiz assertividade',
-      'Tempo Resposta (s)': ''
-    }));
-    const all = [...rowsQuiz, ...rowsAtiv];
-    if(!all.length){ alert('Sem dados para exportar. Completa pelo menos uma atividade.'); return; }
-    const fn = `onreal_sessao_${turma||'sessao'}_${data}.csv`;
-    downloadCSV(toCSV(all), fn);
-  }
-
-  function exportTodasSessoes(){
-    if(!sAllSessions.length){ alert('Não há sessões guardadas.'); return; }
-    const rows = sAllSessions.flatMap(s=>(s.respostas||[]).map(r=>({
-      'Turma': s.turma||'', 'Data': s.data||'', 'Facilitador': s.professor||'',
-      'Timestamp': s.timestamp||'', 'Módulo': s.modulo||'',
-      'Frase': r.frase||r.txt||'',
-      'Categoria Correta': r.categoriaCorreta ? labelTipo(r.categoriaCorreta) : r.tipo||'',
-      'Categoria Escolhida': r.categoriaEscolhida ? labelTipo(r.categoriaEscolhida) : '',
-      'Acertou': r.acertou?'Sim':'Não',
-      'Tempo Resposta (s)': r.tempoResposta||''
-    })));
-    downloadCSV(toCSV(rows), 'onreal_todas_sessoes.csv');
-  }
-
   btnEmoNext?.addEventListener('click', ()=>{ showRespScreen(qDeck[qIdx]); });
   btnRespNext?.addEventListener('click', ()=>{ qIdx++; nextQuestion(); });
-  document.getElementById('btnExportQuiz')?.addEventListener('click', exportQuiz);
   document.getElementById('quizCategoria')?.addEventListener('change', startQuiz);
   document.getElementById('quizQtd')?.addEventListener('change', startQuiz);
 
@@ -2973,7 +2938,7 @@
     const el = document.getElementById('speedFeedbackPop');
     if(!el) return;
     const ok_words = ['Boa! 🎉','Exato! ✅','Viste bem! 👏','Correto! ⭐','Isso mesmo! 💪'];
-    const err_words = ['Quase... 🤔','Atenção! 👀','Hmm... 🌀','Tenta outra vez 💭'];
+    const err_words = ['Quase... 🤔','Atenção! 👀','Hmm... 🌀','Vamos ver 💭'];
     const words = acertou ? ok_words : err_words;
     el.textContent = words[Math.floor(Math.random()*words.length)];
     el.className = 'speed-feedback-pop ' + (acertou ? 'show-ok' : 'show-err');
@@ -3072,6 +3037,7 @@
     if(correctEl) correctEl.textContent = sCorrect;
     if(wrongEl)   wrongEl.textContent   = sWrong;
     if(comboEl) comboEl.style.display='none';
+    botoesRever();
     if(sCombo>=3) spawnConfetti();   // confetes a partir de 3 certas seguidas (sem contador)
     mostrarPausa(item, tipo, acertou);
   }
@@ -3081,7 +3047,7 @@
     sDeck = onlyErrors && sErrors.length
       ? shuffle(sErrors.map(e=>({txt:e.txt, tipo:e.tipo})))
       : buildSpeedDeck();
-    sIdx=0; sCorrect=0; sWrong=0; sCombo=0; sErrors=[]; sSessionLog=[]; sAvisoBloco=false;
+    sIdx=0; sCorrect=0; sWrong=0; sCombo=0; sErrors=[]; sSessionLog=[]; sAvisoBloco=false; botoesRever();
     fecharPausa();
     if(scoreNum)  scoreNum.textContent = '0';
     if(correctEl) correctEl.textContent= '0';
@@ -3114,7 +3080,7 @@
     const total = sCorrect+sWrong;
     const pct   = total ? Math.round((sCorrect/total)*100) : 0;
     const stars  = pct>=80?'⭐⭐⭐':pct>=50?'⭐⭐':'⭐';
-    const title  = pct>=80?'Incrível! Identificaste tudo! 🏆':pct>=50?'Muito bem! Continua a praticar! 💪':'Boa tentativa! Volta a tentar! 🎯';
+    const title  = pct>=80?'Incrível! Identificaste tudo! 🏆':pct>=50?'Muito bem! Continua a praticar! 💪':'Bom trabalho! Vamos falar das que falharam. 🎯';
     document.getElementById('speedEndStars').textContent = stars;
     document.getElementById('speedEndTitle').textContent = title;
     document.getElementById('seCorrect').textContent = sCorrect;
@@ -3157,21 +3123,61 @@
       prepararEnvio('speed', {agrupamento:_sf.agrupamento,escola:_sf.escola,turma:_sf.turma,data_sessao:_sf.data,facilitador:_sf.professor,n_alunos:_sf.n_alunos,certas:sCorrect,erros:sWrong,total:sCorrect+sWrong,precisao:pct,frases_erradas:_erradas,
         respostas: sSessionLog.map(r=>({frase:r.frase, tipo:r.categoriaCorreta, escolhido:r.categoriaEscolhida, correto:r.acertou, familia:r.familia, repeticao:r.repeticao, bloco:r.bloco}))});
     } catch(e){}
-    document.getElementById('btnSpeedRetry').style.display = sErrors.length?'':'none';
+    }
+
+  // ── Rever frases já respondidas: só mostra, nunca altera os registos ──
+  const TIPO_ROT = {respeito:'✅ Respeitadora', engano:'⚠️ Duvidosa', pressao:'🚩 Pressão'};
+  const rever = document.getElementById('rever');
+  let rvQual = 'quiz', rvI = 0;
+  const rvLista = q => q === 'quiz' ? qHistory : sSessionLog;
+  function mostraRever(){
+    const L = rvLista(rvQual), h = L[rvI], corpo = document.getElementById('rvCorpo');
+    const txt = h.txt || h.frase, tipo = h.tipo || h.categoriaCorreta;
+    document.getElementById('rvTit').textContent = `Frase ${rvI+1} de ${L.length}`;
+    document.getElementById('rvFrase').textContent = '«' + txt + '»';
+    corpo.replaceChildren();
+    const linha = (rot, val) => { if(!val) return; const d = document.createElement('div'), b = document.createElement('b'); d.className = 'rv-l'; b.textContent = rot + ' '; d.append(b, val); corpo.append(d); };
+    linha('É uma frase:', TIPO_ROT[tipo]);
+    linha('A turma respondeu:', rvQual === 'quiz' ? '«' + h.respEscolhida + '»' : TIPO_ROT[h.categoriaEscolhida]);
+    if(rvQual === 'quiz') linha('Melhor resposta:', '«' + h.respCorreta + '»');
+    if(tipo === 'pressao') linha('Tipo de pressão:', CAT_ICONS[h.cat || h.familia]);
+    linha('Porquê:', tipo === 'pressao' ? PHRASE_DESC[txt] : tipo === 'engano' ? EXPL_DUVIDOSAS[txt] : 'Este pedido respeita a tua vontade.');
+    if(rvQual !== 'quiz' && tipo === 'pressao' && MAP[txt]) linha('Uma resposta possível:', '«' + MAP[txt][0] + '»');
+    document.getElementById('rvAnt').disabled = rvI === 0;
+    document.getElementById('rvSeg').disabled = rvI === L.length - 1;
   }
+  function botoesRever(){ document.querySelectorAll('.abre-rever').forEach(b => b.hidden = !rvLista(b.dataset.rever).length); }
+  document.querySelectorAll('.abre-rever').forEach(b => b.addEventListener('click', () => {
+    rvQual = b.dataset.rever; rvI = rvLista(rvQual).length - 1; if(rvI < 0) return; mostraRever(); rever.showModal();
+  }));
+  document.getElementById('rvAnt').onclick = () => { if(rvI > 0){ rvI--; mostraRever(); } };
+  document.getElementById('rvSeg').onclick = () => { if(rvI < rvLista(rvQual).length - 1){ rvI++; mostraRever(); } };
+  document.getElementById('rvFecha').onclick = () => rever.close();
+  rever.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') document.getElementById('rvAnt').click(); if(e.key === 'ArrowRight') document.getElementById('rvSeg').click(); });
+
+  // ── Sair sem perder dados: por enviar, ou com a atividade a meio ──
+  const aMeio = q => q === 'quiz' ? (qHistory.length > 0 && !qTerminado) : (sSessionLog.length > 0 && !ssGame.hidden);
+  const porEnviar = q => !!envios[q].corpo && !envios[q].enviado && !envios[q].copiado;
+  function largar(q){ envios[q].corpo = null; if(q === 'quiz'){ qHistory = []; qTerminado = true; } else { sSessionLog = []; ssGame.hidden = true; } }
+  function podeSair(q, seguir){
+    if(!porEnviar(q) && !aMeio(q)) return seguir();
+    const fim = !aMeio(q), d = document.getElementById('sair'), el = id => document.getElementById(id);
+    el('sairTit').textContent = fim ? 'Os dados ainda não foram enviados' : 'A atividade está a meio';
+    el('sairTxt').textContent = fim ? 'Se sair agora, as respostas desta turma perdem-se.' : 'Se sair agora, as respostas já dadas perdem-se. Para as guardar, termine a atividade e envie os dados.';
+    el('sairNao').textContent = fim ? 'Voltar e enviar' : 'Continuar a atividade';
+    el('sairSim').textContent = 'Sair sem guardar';
+    el('sairNao').onclick = () => d.close();
+    el('sairSim').onclick = () => { d.close(); largar(q); seguir(); };
+    d.showModal();
+  }
+  addEventListener('beforeunload', e => { if(['quiz','speed'].some(q => porEnviar(q) || aMeio(q))){ e.preventDefault(); e.returnValue = ''; } });
 
   // Eventos da atividade de identificação
   document.querySelectorAll('.speed-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>classify(btn.dataset.tipo));
   });
   document.getElementById('btnSpeedStart')?.addEventListener('click',   ()=>startSpeedGame(false));
-  document.getElementById('btnSpeedRestart')?.addEventListener('click', ()=>startSpeedGame(false));
-  document.getElementById('btnSpeedRetry')?.addEventListener('click',   ()=>startSpeedGame(true));
   document.getElementById('btnSpeedFinish')?.addEventListener('click',  ()=>showSpeedEnd());
-  document.getElementById('btnExportSession')?.addEventListener('click', exportSessaoCompleta);
-  document.getElementById('btnExportSessionQuiz')?.addEventListener('click', exportSessaoCompleta);
-  document.getElementById('btnExportAllSessions')?.addEventListener('click', exportTodasSessoes);
-  document.getElementById('btnExportQuiz')?.addEventListener('click', exportQuiz);
 
 
 
@@ -3248,18 +3254,13 @@
   });
 
   // Durante o quiz
-  document.getElementById('btnQuizBack')?.addEventListener('click', ()=> showScreen('cat'));
-  document.getElementById('btnQuizMenuEmo')?.addEventListener('click', ()=> showScreen('cat'));
-  document.getElementById('btnQuizMenuResp')?.addEventListener('click', ()=> showScreen('cat'));
-  document.getElementById('btnRestart')?.addEventListener('click', ()=> showScreen('cat'));
+  document.getElementById('btnQuizBack')?.addEventListener('click', ()=> podeSair('quiz', ()=> showScreen('cat')));
+  document.getElementById('btnQuizMenuEmo')?.addEventListener('click', ()=> podeSair('quiz', ()=> showScreen('cat')));
+  document.getElementById('btnQuizMenuResp')?.addEventListener('click', ()=> podeSair('quiz', ()=> showScreen('cat')));
 
   // Durante o jogo de velocidade
-  document.getElementById('btnSpeedBack')?.addEventListener('click', ()=>{
-    showScreen('home');
-    // (sem cronómetro)
-  });
-  document.getElementById('btnSpeedRestart')?.addEventListener('click', ()=> startSpeedGame(false));
-  document.getElementById('btnSpeedRetry')?.addEventListener('click', ()=> startSpeedGame(true));
+  document.getElementById('btnSpeedBack')?.addEventListener('click', ()=> podeSair('speed', ()=> showScreen('home')));
+  document.getElementById('btnParaM2')?.addEventListener('click', ()=> podeSair('speed', ()=> showScreen('cat')));
 
   // Pré-preencher data de hoje
   const _inputData = document.getElementById('inputData');
