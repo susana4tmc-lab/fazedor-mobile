@@ -1283,6 +1283,7 @@
     .home-game-btn:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(154,52,18,0.5); }
     .home-game-icon { font-size: 38px; flex: 0 0 auto; }
     .home-game-label { font-size: 17px; font-weight: 800; color: #fff; }
+    .home-game-mod { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ffe2b8; }
     .home-game-desc { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 2px; }
     .home-tagline {
       text-align: center;
@@ -1581,18 +1582,20 @@
       </div>
     </div>
     <div class="home-btns">
-      <button class="home-game-btn" id="btnGoAssertivas">
-        <span class="home-game-icon">🧩</span>
-        <div>
-          <div class="home-game-label">Aprende Frases Assertivas</div>
-          <div class="home-game-desc">Quiz com emoções e respostas</div>
-        </div>
-      </button>
       <button class="home-game-btn" id="btnGoVelocidade">
         <span class="home-game-icon">⚡</span>
         <div>
+          <div class="home-game-mod">Módulo 1</div>
           <div class="home-game-label">Identifica as Frases de Pressão</div>
           <div class="home-game-desc">Atividade de classificação sem pressão de tempo</div>
+        </div>
+      </button>
+      <button class="home-game-btn" id="btnGoAssertivas">
+        <span class="home-game-icon">🧩</span>
+        <div>
+          <div class="home-game-mod">Módulo 2</div>
+          <div class="home-game-label">Aprende Frases Assertivas</div>
+          <div class="home-game-desc">Quiz com emoções e respostas</div>
         </div>
       </button>
     </div>
@@ -1605,7 +1608,7 @@
 <div id="screen-cat" class="app-screen" hidden>
   <div class="game-topbar">
     <button class="game-back-btn" id="btnCatBack">← Início</button>
-    <div class="game-topbar-title">🧩 Aprende Frases Assertivas</div>
+    <div class="game-topbar-title">🧩 Módulo 2 · Aprende Frases Assertivas</div>
   </div>
   <div class="cat-wrap">
     <!-- Título bounce -->
@@ -1659,7 +1662,7 @@
 <div id="screen-quiz" class="app-screen" hidden>
   <div class="game-topbar">
     <button class="game-back-btn" id="btnQuizBack">← Categorias</button>
-    <div class="game-topbar-title">🧩 Aprende Frases Assertivas</div>
+    <div class="game-topbar-title">🧩 Módulo 2 · Aprende Frases Assertivas</div>
     <button class="sound-toggle" id="soundToggle" title="Som ligado/desligado">🔊</button>
     <button class="proj-toggle" id="projToggle" title="Modo projeção">📽️</button>
   </div>
@@ -1734,7 +1737,7 @@
 <div id="screen-speed" class="app-screen" hidden>
   <div class="game-topbar">
     <button class="game-back-btn" id="btnSpeedBack">← Início</button>
-    <div class="game-topbar-title">⚡ Identifica as Frases de Pressão</div>
+    <div class="game-topbar-title">⚡ Módulo 1 · Identifica as Frases de Pressão</div>
     <button class="sound-toggle" id="soundToggleSpeed" title="Som ligado/desligado">🔊</button>
     <button class="proj-toggle" id="projToggleSpeed" title="Modo projeção">📽️</button>
   </div>
@@ -2240,7 +2243,7 @@
   const btnEmoNext = document.getElementById('btnEmoNext');
   const btnRespNext= document.getElementById('btnRespNext');
 
-  // Bloco de monitorização do Módulo 1: uma frase de cada categoria (ordem aleatória).
+  // Bloco de monitorização do Módulo 2: uma frase de cada categoria (ordem aleatória).
   // Depois do bloco, a turma pode continuar com as restantes frases, registadas como treino.
   // Com uma categoria escolhida no filtro, tudo conta como treino (não é comparável).
   let qBlocoTam = 0, qAvisoBloco = false;
@@ -2861,7 +2864,7 @@
     'Fazes o que quiseres, mas eu fico desiludido.',
   ];
 
-  // Bloco de monitorização do Módulo 2 — igual em composição para todas as turmas:
+  // Bloco de monitorização do Módulo 1 — igual em composição para todas as turmas:
   // 1 frase de pressão por família da Taxonomia ON-RE@L (v8) + 5 duvidosas + 4 respeitadoras.
   // As frases seguintes são treino: ficam registadas, mas fora do bloco comparável.
   const FAMILIA_REF = {
@@ -2881,9 +2884,9 @@
   const BLOCO_DUVIDOSAS = 5, BLOCO_RESPEITADORAS = 4;
   let sBlocoTam = 0;
 
-  // Frases de pressão reservadas para a avaliação (Módulo 1): nunca aparecem no
-  // reconhecimento (Módulo 2). Cada família tem frases nos dois grupos.
-  // Frases respeitadoras reservadas para a avaliação (Módulo 1): nunca aparecem no Módulo 2.
+  // Frases de pressão reservadas para a avaliação (Módulo 2): nunca aparecem no
+  // reconhecimento (Módulo 1). Cada família tem frases nos dois grupos.
+  // Frases respeitadoras reservadas para a avaliação (Módulo 2): nunca aparecem no Módulo 1.
   const RESPEIT_AVALIACAO = new Set(['Queres jogar comigo?', 'Se não quiseres, não faz mal.', 'Avisa-me se mudares de ideias.', 'Faz como tu achares melhor.']);
   const GRUPO_AVALIACAO = new Set([
     'Só mais uma vez.',
