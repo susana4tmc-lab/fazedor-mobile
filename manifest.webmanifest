@@ -1,0 +1,17 @@
+{
+  "name": "O Fazedor e a Ampulheta",
+  "short_name": "O Fazedor",
+  "description": "Jogo sobre emoções e respostas a frases de pressão. Projeto ON-RE@L.",
+  "lang": "pt-PT",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff4e0",
+  "theme_color": "#fff4e0",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
