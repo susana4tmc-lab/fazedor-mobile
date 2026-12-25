@@ -3060,7 +3060,7 @@
   }
   document.getElementById('inputTurma')?.addEventListener('change', e => { e.target.value = normalizarTurma(e.target.value); });
 
-  // «Esta turma já participou no projeto?» (ver escolas.js). Pede-se antes de abrir um módulo, se houver turma escrita.
+  // «Existem intervenções anteriores desta turma?» (ver escolas.js). Pede-se antes de abrir um módulo, se houver turma escrita.
   const anterior = ONREAL_anterior({ campos: ['inputAgrupamento','inputEscola','inputTurma'], depois: document.querySelector('.turma-identify-fields') });
   document.addEventListener('click', e => {
     if(!e.target.closest('#btnGoVelocidade, #btnGoAssertivas') || anterior.semTurma() || anterior.valor() !== null) return;
