@@ -2629,7 +2629,7 @@
       ['agrupamento','escola','turma','facilitador'].forEach(k => {
         if(_si[k]) _si[k] = _si[k].toUpperCase().trim();
       });
-      prepararEnvio('quiz', {agrupamento:_si.agrupamento,escola:_si.escola,turma:_si.turma,data_sessao:_si.data,facilitador:_si.professor,n_alunos:_si.n_alunos,certas:qCorrect,total:qHistory.length,tipos_pressao:_tipos,emocoes:_emoCounts,
+      prepararEnvio('quiz', {intervencao_anterior:_si.intervencao_anterior,agrupamento:_si.agrupamento,escola:_si.escola,turma:_si.turma,data_sessao:_si.data,facilitador:_si.professor,n_alunos:_si.n_alunos,certas:qCorrect,total:qHistory.length,tipos_pressao:_tipos,emocoes:_emoCounts,
         respostas: qHistory.map(h=>({frase:h.txt, familia:h.cat, tipo:h.tipo||'pressao', sem_pressao:!!h.semPressao, correto:!!h.acertou, emocoes:h.emos, bloco:h.bloco}))});
     } catch(e){}
   }
@@ -2641,9 +2641,10 @@
   function enviarSupabase(tabela, corpo){
     const url = 'https://mpqxovtheecoqbermucw.supabase.co/rest/v1/' + tabela;
     const headers = {'Content-Type':'application/json','apikey':'sb_publishable_KjsZpTVoyV1J5I2371siYg_sSMjRnaQ','Authorization':'Bearer sb_publishable_KjsZpTVoyV1J5I2371siYg_sSMjRnaQ','Prefer':'return=minimal'};
-    const semN = Object.assign({}, corpo); delete semN.n_alunos;
+    const semA = Object.assign({}, corpo); delete semA.intervencao_anterior;
+    const semN = Object.assign({}, semA); delete semN.n_alunos;
     const semNemR = Object.assign({}, semN); delete semNemR.respostas;
-    const tentativas = [corpo, semN, semNemR];
+    const tentativas = [corpo, semA, semN, semNemR];
     const tentar = (i) => fetch(url, {method:'POST', headers, body: JSON.stringify(tentativas[i])})
       .then(r => (!r.ok && i < tentativas.length - 1) ? tentar(i + 1) : r);
     return tentar(0).catch(()=>{});
@@ -3059,8 +3060,16 @@
   }
   document.getElementById('inputTurma')?.addEventListener('change', e => { e.target.value = normalizarTurma(e.target.value); });
 
+  // «Esta turma já participou no projeto?» (ver escolas.js). Pede-se antes de abrir um módulo, se houver turma escrita.
+  const anterior = ONREAL_anterior({ campos: ['inputAgrupamento','inputEscola','inputTurma'], depois: document.querySelector('.turma-identify-fields') });
+  document.addEventListener('click', e => {
+    if(!e.target.closest('#btnGoVelocidade, #btnGoAssertivas') || anterior.semTurma() || anterior.valor() !== null) return;
+    e.preventDefault(); e.stopImmediatePropagation(); anterior.falta();
+  }, true);
+
   function getTurmaInfo(){
     return {
+      intervencao_anterior: anterior.valor() || undefined,
       agrupamento: (document.getElementById('inputAgrupamento')?.value||'').trim(),
       escola:      (document.getElementById('inputEscola')?.value||'').trim(),
       turma:       normalizarTurma(document.getElementById('inputTurma')?.value),
@@ -3116,7 +3125,7 @@
       ['agrupamento','escola','turma','facilitador'].forEach(k => {
         if(_sf[k]) _sf[k] = _sf[k].toUpperCase().trim();
       });
-      prepararEnvio('speed', {agrupamento:_sf.agrupamento,escola:_sf.escola,turma:_sf.turma,data_sessao:_sf.data,facilitador:_sf.professor,n_alunos:_sf.n_alunos,certas:sCorrect,erros:sWrong,total:sCorrect+sWrong,precisao:pct,frases_erradas:_erradas,
+      prepararEnvio('speed', {intervencao_anterior:_sf.intervencao_anterior,agrupamento:_sf.agrupamento,escola:_sf.escola,turma:_sf.turma,data_sessao:_sf.data,facilitador:_sf.professor,n_alunos:_sf.n_alunos,certas:sCorrect,erros:sWrong,total:sCorrect+sWrong,precisao:pct,frases_erradas:_erradas,
         respostas: sSessionLog.map(r=>({frase:r.frase, tipo:r.categoriaCorreta, escolhido:r.categoriaEscolhida, correto:r.acertou, familia:r.familia, repeticao:r.repeticao, bloco:r.bloco}))});
     } catch(e){}
     }
@@ -3270,6 +3279,7 @@
     const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.value = v; };
     set('inputAgrupamento', t.agrupamento); set('inputEscola', t.escola); set('inputTurma', t.turma);
     set('inputNAlunos', t.n_alunos);
+    if(t.data === new Date().toISOString().slice(0,10)) anterior.repoe(t.intervencao_anterior); // só no mesmo dia: depois, a resposta já pode ter mudado
     const box = document.querySelector('.turma-identify-box');
     const fields = document.querySelector('.turma-identify-fields');
     if(!box || !fields) return;
@@ -3287,7 +3297,7 @@
     sim.onclick = () => faixa.remove();
     nao.onclick = () => {
       ['inputTurma','inputNAlunos'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
-      faixa.remove();
+      anterior.limpa(); faixa.remove();
       document.getElementById('inputTurma')?.focus();
     };
     faixa.append(p, sim, nao);
