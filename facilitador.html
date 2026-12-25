@@ -128,6 +128,11 @@
       margin: 0 auto;
     }
 
+    /* A ampulheta da entrada vira-se, para, e volta a virar-se */
+    .home-brand .hourglass { overflow: visible; }
+    .gira { transform-origin: 32px 32px; animation: ampulhetaVira 4.4s cubic-bezier(.3,0,.2,1) infinite; }
+    @keyframes ampulhetaVira { 0%, 14% { transform: scale(.88) rotate(0) } 36%, 64% { transform: scale(.88) rotate(180deg) } 86%, 100% { transform: scale(.88) rotate(360deg) } }
+    @media (prefers-reduced-motion: reduce) { .gira { animation: none; } }
     .hourglass {
       width: 90px;
       height: 90px;
@@ -1556,8 +1561,10 @@
           <stop offset="100%" stop-color="#b08968"/>
         </linearGradient>
       </defs>
+      <g class="gira">
       <path d="M12 6h40v6c0 8-8 14-14 20 6 6 14 12 14 20v6H12v-6c0-8 8-14 14-20-6-6-14-12-14-20V6z" fill="url(#g)" stroke="#8b6b4a" stroke-width="2"/>
       <circle cx="32" cy="32" r="3" fill="#fff"/>
+      </g>
     </svg>
       <div>
         <div class="onreal-badge">ON-RE@L</div>
