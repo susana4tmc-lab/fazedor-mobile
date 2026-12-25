@@ -128,11 +128,6 @@
       margin: 0 auto;
     }
 
-    /* A ampulheta da entrada vira-se, para, e volta a virar-se */
-    .home-brand .hourglass { overflow: visible; }
-    .gira { transform-origin: 32px 32px; animation: ampulhetaVira 4.4s cubic-bezier(.3,0,.2,1) infinite; }
-    @keyframes ampulhetaVira { 0%, 14% { transform: scale(.88) rotate(0) } 36%, 64% { transform: scale(.88) rotate(180deg) } 86%, 100% { transform: scale(.88) rotate(360deg) } }
-    @media (prefers-reduced-motion: reduce) { .gira { animation: none; } }
     .hourglass {
       width: 90px;
       height: 90px;
@@ -1274,6 +1269,20 @@
     .home-wrap { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 28px; }
     .home-brand { display: flex; align-items: center; gap: 0; margin-left: -20px; }
     .home-brand .hourglass { width: 140px; height: 140px; flex: 0 0 auto; filter: drop-shadow(0 4px 12px rgba(140,90,30,0.25)); }
+    /* Ampulheta da entrada: a areia cai, a ampulheta vira-se e recomeça */
+    .home-brand { gap: 18px; margin-left: 0; }
+    .home-brand .hourglass { width: clamp(118px, 34vw, 160px); height: clamp(118px, 34vw, 160px); }
+    .amp-vira { transform-origin: 530px 540px; animation: ampVira 8s ease-in-out infinite; }
+    .amp-cima { animation: ampCima 8s linear infinite; }
+    .amp-baixo { animation: ampBaixo 8s linear infinite; }
+    .amp-fio { animation: ampFio 8s linear infinite; }
+    .amp-p { opacity: .15; animation: ampPo 4s ease-in-out infinite; }
+    @keyframes ampVira { 0%, 80% { transform: rotate(0) } 100% { transform: rotate(180deg) } }
+    @keyframes ampCima { 0% { transform: translateY(0) } 74%, 100% { transform: translateY(216px) } }
+    @keyframes ampBaixo { 0% { transform: translateY(0) } 74%, 88% { transform: translateY(-215px) } 100% { transform: translateY(-295px) } }
+    @keyframes ampFio { 0%, 72% { opacity: 1 } 75%, 100% { opacity: 0 } }
+    @keyframes ampPo { 50% { opacity: .75; transform: translateY(-26px) } }
+    @media (prefers-reduced-motion: reduce) { .amp-vira, .amp-fio, .amp-p { animation: none; } .amp-cima { animation: none; transform: translateY(90px); } .amp-baixo { animation: none; transform: translateY(-90px); } }
     .home-title { font-size: clamp(20px, 5vw, 28px); font-weight: 900; color: #5c3d0e; line-height: 1.2; margin: 2px 0; }
     .home-sub { font-size: 13px; color: #9a6b30; font-weight: 600; }
     .home-btns { display: flex; flex-direction: column; gap: 12px; }
@@ -1554,18 +1563,28 @@
 <div id="screen-home" class="app-screen">
   <div class="home-wrap">
     <div class="home-brand">
-      <svg class="hourglass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d4b483"/>
-          <stop offset="100%" stop-color="#b08968"/>
-        </linearGradient>
-      </defs>
-      <g class="gira">
-      <path d="M12 6h40v6c0 8-8 14-14 20 6 6 14 12 14 20v6H12v-6c0-8 8-14 14-20-6-6-14-12-14-20V6z" fill="url(#g)" stroke="#8b6b4a" stroke-width="2"/>
-      <circle cx="32" cy="32" r="3" fill="#fff"/>
-      </g>
-    </svg>
+      <svg class="hourglass" viewBox="90 100 880 880" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="ampLuz" cx=".5" cy=".47" r=".62"><stop offset="0" stop-color="#8a5520"/><stop offset=".55" stop-color="#3d230d"/><stop offset="1" stop-color="#140b05"/></radialGradient>
+          <linearGradient id="ampMad" x1="0" x2="1"><stop offset="0" stop-color="#4a2a12"/><stop offset=".5" stop-color="#b9783a"/><stop offset="1" stop-color="#4a2a12"/></linearGradient>
+          <clipPath id="ampFundo"><rect x="90" y="100" width="880" height="880" rx="150"/></clipPath>
+          <clipPath id="ampCima"><path d="M350 250Q350 440 512 535V545H548V535Q710 440 710 250Z"/></clipPath>
+          <clipPath id="ampBaixo"><path d="M512 535V545Q350 640 350 830H710Q710 640 548 545V535Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#ampFundo)">
+          <rect x="90" y="100" width="880" height="880" fill="url(#ampLuz)"/>
+          <g fill="#ffd98a"><circle class="amp-p" style="animation-delay:0.0s" cx="170" cy="700" r="5"/><circle class="amp-p" style="animation-delay:-0.9s" cx="880" cy="480" r="6"/><circle class="amp-p" style="animation-delay:-1.8s" cx="230" cy="330" r="4"/><circle class="amp-p" style="animation-delay:-2.7s" cx="820" cy="820" r="5"/><circle class="amp-p" style="animation-delay:-3.6s" cx="900" cy="250" r="4"/><circle class="amp-p" style="animation-delay:-4.5s" cx="150" cy="480" r="6"/><circle class="amp-p" style="animation-delay:-5.4s" cx="330" cy="930" r="4"/><circle class="amp-p" style="animation-delay:-6.3s" cx="760" cy="160" r="5"/></g>
+          <g class="amp-vira">
+            <path d="M322 240v600M738 240v600" stroke="#8a5628" stroke-width="28"/><path d="M322 240v600M738 240v600" stroke="#f3b566" stroke-width="4" opacity=".5"/>
+            <path d="M350 250Q350 440 512 535L512 545Q350 640 350 830L710 830Q710 640 548 545L548 535Q710 440 710 250Z" fill="#fff" opacity=".1"/>
+            <g clip-path="url(#ampCima)"><rect class="amp-cima" x="340" y="330" width="380" height="215" fill="#f2b457"/></g>
+            <g clip-path="url(#ampBaixo)"><path class="amp-fio" d="M530 530V830" stroke="#ffd98a" stroke-width="10"/><path class="amp-baixo" d="M340 830Q530 770 720 830V1045H340Z" fill="#f2b457"/></g>
+            <path d="M350 250Q350 440 512 535L512 545Q350 640 350 830L710 830Q710 640 548 545L548 535Q710 440 710 250Z" fill="none" stroke="#ffe9c4" stroke-width="8" opacity=".8"/>
+            <path d="M382 290q8 110 82 180M678 790q-8-110-82-180" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".45"/>
+            <rect x="282" y="190" width="496" height="60" rx="16" fill="url(#ampMad)"/><rect x="282" y="830" width="496" height="60" rx="16" fill="url(#ampMad)"/>
+          </g>
+        </g>
+      </svg>
       <div>
         <div class="onreal-badge">ON-RE@L</div>
         <div class="home-title">O Fazedor e a Ampulheta</div>
