@@ -1605,10 +1605,6 @@
           <label for="inputNAlunos">N.º de alunos presentes</label>
           <input type="number" id="inputNAlunos" placeholder="ex: 24" min="1" max="40" inputmode="numeric">
         </div>
-        <div class="turma-field turma-field-wide">
-          <label for="inputProfessor">Facilitador</label>
-          <input type="text" id="inputProfessor" placeholder="Nome (opcional)" maxlength="60" autocomplete="off">
-        </div>
       </div>
     </div>
     <div class="home-btns">
@@ -3273,7 +3269,7 @@
     if(!t || !t.turma) return;
     const set = (id, v) => { const el = document.getElementById(id); if(el && v != null && v !== '') el.value = v; };
     set('inputAgrupamento', t.agrupamento); set('inputEscola', t.escola); set('inputTurma', t.turma);
-    set('inputNAlunos', t.n_alunos); set('inputProfessor', t.professor);
+    set('inputNAlunos', t.n_alunos);
     const box = document.querySelector('.turma-identify-box');
     const fields = document.querySelector('.turma-identify-fields');
     if(!box || !fields) return;
