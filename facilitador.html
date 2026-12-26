@@ -3089,12 +3089,10 @@
   }
   document.getElementById('inputTurma')?.addEventListener('change', e => { e.target.value = normalizarTurma(e.target.value); });
 
-  // «Existem intervenções anteriores desta turma?» (ver escolas.js). Pede-se antes de abrir um módulo, se houver turma escrita.
+  // «Existem intervenções anteriores desta turma?» (ver escolas.js). Pede-se antes de abrir um módulo.
   const anterior = ONREAL_anterior({ campos: ['inputAgrupamento','inputEscola','inputTurma'], depois: document.querySelector('.turma-identify-fields') });
-  document.addEventListener('click', e => {
-    if(!e.target.closest('#btnGoVelocidade, #btnGoAssertivas') || anterior.semTurma() || anterior.valor() !== null) return;
-    e.preventDefault(); e.stopImmediatePropagation(); anterior.falta();
-  }, true);
+  // Sem o cabeçalho completo, os módulos não abrem (ver escolas.js)
+  ONREAL_cabecalho({ campos: ['inputAgrupamento','inputEscola','inputTurma'], data: 'inputData', n: 'inputNAlunos', anterior, zonas: '#btnGoVelocidade, #btnGoAssertivas' });
 
   function getTurmaInfo(){
     return {
